@@ -1,0 +1,41 @@
+# CLAUDE.md
+
+Instructions for Claude Code working in this repository.
+
+## What this project is
+PMO Copilot is a portfolio project: an AI assistant for project and portfolio
+governance in hardware product development. Read `docs/architecture.md` before making
+changes; it is the source of truth for the design and the stage plan (S0 to S5).
+
+## Hard rules
+1. **Synthetic data only.** Never add real company data, names, documents or code.
+   All data comes from `scripts/generate_dataset.py`. The fictional company is
+   "Northwind Devices".
+2. **Numbers are deterministic.** Metrics are computed in Python (S1, S2). A language
+   model never calculates, estimates or rounds a figure; it only copies numbers it is given.
+3. **Every generated claim is cited.** Text produced by the LLM (S3, S4) must reference
+   record IDs (`PRG-`, `R-`, `CR-`, `LL-`). Cited IDs are validated against the data.
+4. **Workflow, not agent.** Keep the pipeline fixed and simple. Do not add autonomous
+   agent loops unless the architecture document is updated first.
+5. **Reproducible.** Keep the default seed (42) and reference date (2026-12-01) so the
+   dataset and the metrics stay identical across runs.
+6. No secrets in the repo. The Claude API key comes from the `ANTHROPIC_API_KEY`
+   environment variable.
+
+## Commands
+```bash
+python scripts/generate_dataset.py      # regenerate data/raw/
+pytest                                  # run tests (from S1 onwards)
+streamlit run app/streamlit_app.py      # run the app (S5)
+```
+
+## Current status
+- S0 synthetic dataset: done.
+- Next: S1 portfolio health in `src/pmo_copilot/health.py`, with tests and a chart
+  saved to `docs/img/` for the README.
+
+## Conventions
+- Python 3.11+, type hints, small pure functions that are easy to test.
+- One module per stage under `src/pmo_copilot/`, as listed in the architecture document.
+- Update `README.md` (roadmap table) and `docs/architecture.md` when a stage is finished.
+- Write in plain English. Commit messages start with the stage, for example `S1: ...`.

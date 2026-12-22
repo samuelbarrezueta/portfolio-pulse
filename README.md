@@ -44,7 +44,7 @@ That makes the portfolio realistic enough to analyse, with a clear story to find
 | `lessons.csv` / `lessons.jsonl` | ~42 | Lessons learned in free text, ready for embedding |
 | `status_reports.csv` | 72 | Twelve weeks of status per programme |
 
-See [docs/data_dictionary.md](docs/data_dictionary.md) for every field.
+See [docs/data_dictionary.md](docs/data_dictionary.md) for every field and [docs/architecture.md](docs/architecture.md) for the design.
 
 ## Why this project
 
