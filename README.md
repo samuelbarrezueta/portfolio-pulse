@@ -1,4 +1,4 @@
-# PMO Copilot
+# Portfolio Pulse
 
 An AI assistant for project and portfolio governance in hardware product development.
 It answers the questions a PMO lead asks every week: which programmes are slipping,
@@ -30,7 +30,7 @@ gaps between narrative and data is the job of S2.
 | High risks | Open risks with a score of 15 or more |
 | Status trend | Overall status at the start and end of the last four weekly reports |
 
-All metrics are computed in plain Python ([health.py](src/pmo_copilot/health.py)) and
+All metrics are computed in plain Python ([health.py](src/portfolio_pulse/health.py)) and
 covered by tests on small hand made tables with known answers.
 
 ## Roadmap

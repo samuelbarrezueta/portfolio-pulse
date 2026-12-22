@@ -1,6 +1,6 @@
-# PMO Copilot architecture
+# Portfolio Pulse architecture
 
-PMO Copilot is a **workflow, not an agent**: a fixed, predictable pipeline in which a
+Portfolio Pulse is a **workflow, not an agent**: a fixed, predictable pipeline in which a
 language model is used only where judgement on unstructured text adds value. Every
 number is computed by deterministic code, and every generated sentence must cite the
 record it comes from.
@@ -51,7 +51,7 @@ Green = deterministic analytics. Purple = generative AI.
 ### S1 · Portfolio health (deterministic, done)
 Input: `programmes`, `gates`, `risks`, `status_reports`.
 Output: one table per programme plus portfolio totals, and charts for the README.
-Code: `src/pmo_copilot/data.py` (load and validate), `src/pmo_copilot/health.py` (metrics),
+Code: `src/portfolio_pulse/data.py` (load and validate), `src/portfolio_pulse/health.py` (metrics),
 `scripts/make_charts.py` (writes `docs/img/portfolio_health.png`).
 
 | Metric | Definition |
@@ -104,7 +104,7 @@ Flags, each with the rule that triggered it:
 
 ## Target repository layout
 ```
-pmo-copilot/
+portfolio-pulse/
 ├── CLAUDE.md                 # instructions for Claude Code
 ├── README.md
 ├── data/raw/                 # S0 output (committed, small, synthetic)
@@ -115,7 +115,7 @@ pmo-copilot/
 ├── scripts/
 │   ├── generate_dataset.py   # S0
 │   └── make_charts.py        # S1 chart
-├── src/pmo_copilot/
+├── src/portfolio_pulse/
 │   ├── data.py               # load and validate the CSV files
 │   ├── health.py             # S1
 │   ├── early_warning.py      # S2

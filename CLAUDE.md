@@ -3,7 +3,7 @@
 Instructions for Claude Code working in this repository.
 
 ## What this project is
-PMO Copilot is a portfolio project: an AI assistant for project and portfolio
+Portfolio Pulse is a portfolio project: an AI assistant for project and portfolio
 governance in hardware product development. Read `docs/architecture.md` before making
 changes; it is the source of truth for the design. `docs/plan.md` holds the milestones
 and task checklists: tick tasks there as you finish them.
@@ -35,10 +35,10 @@ streamlit run app/streamlit_app.py      # run the app (S5)
 ## Current status
 - S0 synthetic dataset: done.
 - S1 portfolio health: done (`data.py`, `health.py`, `scripts/make_charts.py`, tests).
-- Next: S2 risk early warning in `src/pmo_copilot/early_warning.py`.
+- Next: S2 risk early warning in `src/portfolio_pulse/early_warning.py`.
 
 ## Conventions
 - Python 3.11+, type hints, small pure functions that are easy to test.
-- One module per stage under `src/pmo_copilot/`, as listed in the architecture document.
+- One module per stage under `src/portfolio_pulse/`, as listed in the architecture document.
 - Update `README.md` (roadmap table) and `docs/architecture.md` when a stage is finished.
 - Write in plain English. Commit messages start with the stage, for example `S1: ...`.

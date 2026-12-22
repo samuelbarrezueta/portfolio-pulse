@@ -28,29 +28,29 @@ the CV and LinkedIn after M3; publish the LinkedIn post at M5.
 - [ ] A monthly spend limit set in the Anthropic Console (the project should cost a few dollars at most)
 
 ## M1 · S1 portfolio health
-- [x] `src/pmo_copilot/data.py`: load the six files, parse dates, check required columns
-- [x] `src/pmo_copilot/health.py`: schedule slip, cost performance, risk exposure, high risks, status trend
+- [x] `src/portfolio_pulse/data.py`: load the six files, parse dates, check required columns
+- [x] `src/portfolio_pulse/health.py`: schedule slip, cost performance, risk exposure, high risks, status trend
 - [x] `tests/test_health.py`: tests on small hand made tables with known answers
 - [x] `scripts/make_charts.py`: one portfolio chart saved to `docs/img/portfolio_health.png`
 - [x] README: add the chart and a short "what the data shows" paragraph
 - [x] `requirements.txt` with pinned versions
 
 ## M2 · S2 risk early warning
-- [ ] `src/pmo_copilot/early_warning.py`: stale, severe and close, concentration, silent amber
+- [ ] `src/portfolio_pulse/early_warning.py`: stale, severe and close, concentration, silent amber
 - [ ] Each alert carries the rule name, the record IDs and the values that triggered it
 - [ ] `tests/test_early_warning.py`: one test per rule, including a case that must not trigger
 - [ ] README: example alert table
 
 ## M3 · S3 lessons search (RAG)
 - [ ] Decide embeddings: local sentence-transformers (default) or an API
-- [ ] `src/pmo_copilot/lessons_rag.py`: build index, retrieve top k, answer with Claude
-- [ ] `src/pmo_copilot/citations.py`: extract cited IDs and check they exist
+- [ ] `src/portfolio_pulse/lessons_rag.py`: build index, retrieve top k, answer with Claude
+- [ ] `src/portfolio_pulse/citations.py`: extract cited IDs and check they exist
 - [ ] `eval/questions.yaml`: 15 test questions, each with the lesson IDs it should find
 - [ ] Report retrieval hit rate and citation validity in the README
 - [ ] Prompt rule: answer only from retrieved lessons; say so when nothing is relevant
 
 ## M4 · S4 steering brief
-- [ ] `src/pmo_copilot/brief.py`: build structured context from S1, S2 and S3
+- [ ] `src/portfolio_pulse/brief.py`: build structured context from S1, S2 and S3
 - [ ] Brief template: status, top risks, decisions needed, relevant lessons
 - [ ] Validator rejects a brief with an unknown ID or a number not present in the context
 - [ ] Example brief saved to `docs/examples/steering_brief_atlas.md`

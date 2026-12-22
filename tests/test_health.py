@@ -7,8 +7,8 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from pmo_copilot.data import parse_dates
-from pmo_copilot.health import (
+from portfolio_pulse.data import parse_dates
+from portfolio_pulse.health import (
     cost_burn_ratio,
     elapsed_fraction,
     end_slip_days,

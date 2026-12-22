@@ -1,6 +1,6 @@
 """S1 portfolio health: deterministic metrics per programme and for the portfolio.
 
-Every function is pure: it takes DataFrames (as returned by `pmo_copilot.data`) and a
+Every function is pure: it takes DataFrames (as returned by `portfolio_pulse.data`) and a
 reference date, and returns new data. No language model is involved at this stage.
 
 Metric definitions (see docs/architecture.md):
@@ -18,7 +18,7 @@ from datetime import date
 
 import pandas as pd
 
-from pmo_copilot.data import REFERENCE_DATE
+from portfolio_pulse.data import REFERENCE_DATE
 
 ACTIVE_RISK_STATUSES = ("Open", "Mitigating")
 HIGH_RISK_SCORE = 15

@@ -14,8 +14,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
-from pmo_copilot.data import REFERENCE_DATE, load_all  # noqa: E402
-from pmo_copilot.health import portfolio_health, portfolio_totals  # noqa: E402
+from portfolio_pulse.data import REFERENCE_DATE, load_all  # noqa: E402
+from portfolio_pulse.health import portfolio_health, portfolio_totals  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "img" / "portfolio_health.png"
 

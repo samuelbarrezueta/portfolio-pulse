@@ -1,4 +1,4 @@
-"""Generate a fully synthetic PMO dataset for PMO Copilot.
+"""Generate a fully synthetic PMO dataset for Portfolio Pulse.
 
 Everything here is invented: company, programmes, people, numbers and text.
 No real company data is used. The same seed always produces the same data.

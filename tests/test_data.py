@@ -4,7 +4,7 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from pmo_copilot.data import SCHEMA, DataValidationError, load_all, load_table
+from portfolio_pulse.data import SCHEMA, DataValidationError, load_all, load_table
 
 
 def test_load_all_returns_six_tables_with_parsed_dates():
