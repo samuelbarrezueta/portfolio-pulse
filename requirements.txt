@@ -3,5 +3,10 @@ pandas==3.1.2
 numpy==2.5.5
 matplotlib==3.11.2
 pytest==9.2.0
+PyYAML==6.0.5
+# S3 lessons search: Claude API and local embeddings (sentence-transformers pulls in PyTorch)
+anthropic==2.24.0
+sentence-transformers==6.3.0
+torch==2.16.0
 # The project itself, so `import portfolio_pulse` works from scripts and the app
 -e .

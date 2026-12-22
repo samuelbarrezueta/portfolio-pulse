@@ -73,7 +73,12 @@ Flags, each with the rule that triggered it:
 - **Concentration:** one category holds more than 40 % of a programme's exposure (strictly more).
 - **Silent amber:** the latest status report is Green while high risks (Open, `score >= 15`) are open.
 
-### S3 · Lessons search (RAG)
+### S3 · Lessons search (RAG, done)
+Code: `src/portfolio_pulse/lessons_rag.py`, `src/portfolio_pulse/citations.py`,
+`scripts/ask_lessons.py`; evaluation in `eval/`. Model: `claude-opus-5-6` with server-side
+fallbacks on; embeddings: `all-MiniLM-L6-v2` (local), vectors cached in `data/cache/`.
+A cited ID must exist and be among the retrieved lessons, or the answer is not grounded.
+
 1. Embed the `lesson` field of `lessons.jsonl` (plus `title` and `category`).
 2. Store vectors locally (start with a NumPy array or Chroma; no server).
 3. For a question, retrieve the top k lessons by cosine similarity, optionally filtered
@@ -119,6 +124,7 @@ portfolio-pulse/
 ├── scripts/
 │   ├── generate_dataset.py   # S0
 │   ├── make_charts.py        # S1 chart
+│   ├── ask_lessons.py        # S3 command line question
 │   └── list_alerts.py        # S2 alerts as Markdown
 ├── src/portfolio_pulse/
 │   ├── data.py               # load and validate the CSV files
@@ -127,6 +133,7 @@ portfolio-pulse/
 │   ├── lessons_rag.py        # S3
 │   ├── brief.py              # S4
 │   └── citations.py          # citation validator used by S3 and S4
+├── eval/                     # S3 test questions, runner and results
 ├── app/streamlit_app.py      # S5
 └── tests/
 ```

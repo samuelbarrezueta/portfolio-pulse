@@ -75,6 +75,44 @@ Ember's alerts in full:
 Code: [early_warning.py](src/portfolio_pulse/early_warning.py). Regenerate these tables with
 `python scripts/list_alerts.py`.
 
+## Lessons search (S3)
+
+Ask a question in plain English and get an answer built **only** from past lessons learned,
+with every sentence citing the lesson it comes from.
+
+1. **Find:** a small local model ([all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2))
+   turns each lesson into a vector; the five lessons closest in meaning to the question
+   are retrieved. Free, offline, vectors cached on disk.
+2. **Answer:** Claude (Opus 5.6) gets only those five lessons and must cite each claim as
+   `[LL-0001]`, copy numbers as written, and reply "No relevant lessons found." when none fits.
+3. **Check:** [citations.py](src/portfolio_pulse/citations.py) rejects any cited ID that does
+   not exist or was not among the retrieved lessons. The same checker will guard the S4 brief.
+
+**Results** on 15 test questions ([eval/questions.yaml](eval/questions.yaml)), 13 with known
+right lessons and 2 that no lesson can answer:
+
+| Metric | Result |
+|---|---|
+| Retrieval hit rate: a right lesson in the top 5 | 85% (11 of 13) |
+| Retrieval recall: share of all right lessons found | 75% |
+| Citation validity: every cited ID real and retrieved | 100% (15 of 15) |
+| Answer hit rate: answer cites a right lesson | 85% (11 of 13) |
+| No-answer handling: says so when nothing is relevant | 100% (2 of 2) |
+| Cost of the full run with Claude Opus 5.6 | $0.10 |
+
+The two misses are retrieval misses: "late feature requests" and "reports that look fine
+until they are not" were worded too differently from the lessons for the small search model.
+In both cases Claude said the retrieved lessons did not cover the question instead of
+inventing an answer. Full answers are in [eval/results.json](eval/results.json).
+
+Example (question 12):
+
+> **Component prices went up and the product cost is now above target. Any lessons?**
+> Yes, two programmes had the same problem during QG1. On Boreal, a 5% price increase on the
+> main board pushed the bill of materials above target [LL-0014]. On Delta, an 8% price
+> increase on the IR illuminator did the same [LL-0028]. Both lessons recommend locking volume
+> agreements for the top ten BOM items before design freeze [LL-0014][LL-0028].
+
 ## Roadmap
 
 | Stage | What | Status |
@@ -82,8 +120,8 @@ Code: [early_warning.py](src/portfolio_pulse/early_warning.py). Regenerate these
 | S0 | Synthetic PMO dataset (programmes, gates, risks, changes, lessons, status reports) | ✅ Done |
 | S1 | Portfolio health metrics: schedule slip, cost burn ratio, risk exposure, status trend | ✅ Done |
 | S2 | Risk early warning: stale, severe and close, concentration and silent amber alerts | ✅ Done |
-| S3 | Lessons learned search (RAG): ask a question, get the relevant past lessons with sources | Next |
-| S4 | Steering committee brief generated from the data, with every claim traced to a record | Planned |
+| S3 | Lessons learned search (RAG): ask a question, get an answer that cites past lessons | ✅ Done |
+| S4 | Steering committee brief generated from the data, with every claim traced to a record | Next |
 | S5 | Simple web interface and evaluation of answer quality | Planned |
 
 ## Quick start
@@ -97,6 +135,12 @@ python scripts/generate_dataset.py --seed 7 # a different but reproducible portf
 pytest                                      # run the tests
 python scripts/make_charts.py               # redraw docs/img/portfolio_health.png
 python scripts/list_alerts.py               # print the early warning alerts
+
+# S3 lessons search needs Claude credentials:
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+python scripts/ask_lessons.py "How early should we book certification labs?"
+python eval/run_eval.py                     # search quality only (free)
+python eval/run_eval.py --with-claude       # full evaluation (about $0.10)
 ```
 
 Python 3.11 or later. The dataset generator needs only the standard library.

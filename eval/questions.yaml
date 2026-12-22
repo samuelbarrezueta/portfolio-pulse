@@ -1,0 +1,67 @@
+# S3 evaluation: 15 questions a PMO lead might ask, each with the lesson IDs it should find.
+# Questions are worded differently from the lessons on purpose, so search has to match
+# meaning, not copy words. `expected: []` means no lesson is relevant: the right answer is
+# "No relevant lessons found."
+# Written against the default dataset (seed 42); regenerate with another seed and these
+# IDs no longer apply.
+
+questions:
+  - id: Q01
+    question: How early should we order components that take months to deliver?
+    expected: [LL-0022, LL-0023]
+
+  - id: Q02
+    question: What did other programmes learn about booking external certification test labs?
+    expected: [LL-0003, LL-0035]
+
+  - id: Q03
+    question: A safety standard was revised in the middle of the project. How do we handle that next time?
+    expected: [LL-0024, LL-0038]
+
+  - id: Q04
+    question: One specialist is working for three programmes at once and everything waits for them. What helps?
+    expected: [LL-0005, LL-0010, LL-0029, LL-0040]
+
+  - id: Q05
+    question: How do we avoid losing know-how when an engineer leaves the team?
+    expected: [LL-0016, LL-0027, LL-0030, LL-0036]
+
+  - id: Q06
+    question: The chip vendor keeps missing the dates it promised for its drivers. What have we learned?
+    expected: [LL-0004, LL-0008, LL-0018]
+
+  - id: Q07
+    question: How can we catch electromagnetic compatibility problems before the formal test?
+    expected: [LL-0009, LL-0026]
+
+  - id: Q08
+    question: Customers keep asking for new features late in development. How should we deal with that?
+    expected: [LL-0021, LL-0025, LL-0037]
+
+  - id: Q09
+    question: Why do our weekly reports look fine until suddenly everything is in trouble?
+    expected: [LL-0006, LL-0032]
+
+  - id: Q10
+    question: How often should the risk register really be reviewed?
+    expected: [LL-0001, LL-0020, LL-0039]
+
+  - id: Q11
+    question: What happened in our first production pilot, and what should we plan for?
+    expected: [LL-0019, LL-0017]
+
+  - id: Q12
+    question: Component prices went up and the product cost is now above target. Any lessons?
+    expected: [LL-0014, LL-0028]
+
+  - id: Q13
+    question: How do we make sure gate review decisions and their conditions are not forgotten?
+    expected: [LL-0007, LL-0042]
+
+  - id: Q14
+    question: What is our company policy for storing customer video recordings under GDPR?
+    expected: []
+
+  - id: Q15
+    question: Which cloud provider should we choose for the video analytics backend?
+    expected: []

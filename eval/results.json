@@ -1,0 +1,633 @@
+{
+  "retrieval": {
+    "k": 5,
+    "answerable": 13,
+    "hit_rate": 0.8461538461538461,
+    "recall": 0.75,
+    "rows": [
+      {
+        "id": "Q01",
+        "top_k": [
+          "LL-0023",
+          "LL-0022",
+          "LL-0018",
+          "LL-0008",
+          "LL-0004"
+        ],
+        "expected": [
+          "LL-0022",
+          "LL-0023"
+        ]
+      },
+      {
+        "id": "Q02",
+        "top_k": [
+          "LL-0035",
+          "LL-0003",
+          "LL-0024",
+          "LL-0007",
+          "LL-0027"
+        ],
+        "expected": [
+          "LL-0003",
+          "LL-0035"
+        ]
+      },
+      {
+        "id": "Q03",
+        "top_k": [
+          "LL-0024",
+          "LL-0020",
+          "LL-0027",
+          "LL-0013",
+          "LL-0001"
+        ],
+        "expected": [
+          "LL-0024",
+          "LL-0038"
+        ]
+      },
+      {
+        "id": "Q04",
+        "top_k": [
+          "LL-0040",
+          "LL-0012",
+          "LL-0005",
+          "LL-0010",
+          "LL-0035"
+        ],
+        "expected": [
+          "LL-0005",
+          "LL-0010",
+          "LL-0029",
+          "LL-0040"
+        ]
+      },
+      {
+        "id": "Q05",
+        "top_k": [
+          "LL-0036",
+          "LL-0027",
+          "LL-0030",
+          "LL-0016",
+          "LL-0011"
+        ],
+        "expected": [
+          "LL-0016",
+          "LL-0027",
+          "LL-0030",
+          "LL-0036"
+        ]
+      },
+      {
+        "id": "Q06",
+        "top_k": [
+          "LL-0018",
+          "LL-0008",
+          "LL-0004",
+          "LL-0016",
+          "LL-0001"
+        ],
+        "expected": [
+          "LL-0004",
+          "LL-0008",
+          "LL-0018"
+        ]
+      },
+      {
+        "id": "Q07",
+        "top_k": [
+          "LL-0009",
+          "LL-0026",
+          "LL-0024",
+          "LL-0034",
+          "LL-0038"
+        ],
+        "expected": [
+          "LL-0009",
+          "LL-0026"
+        ]
+      },
+      {
+        "id": "Q08",
+        "top_k": [
+          "LL-0008",
+          "LL-0018",
+          "LL-0004",
+          "LL-0013",
+          "LL-0036"
+        ],
+        "expected": [
+          "LL-0021",
+          "LL-0025",
+          "LL-0037"
+        ]
+      },
+      {
+        "id": "Q09",
+        "top_k": [
+          "LL-0013",
+          "LL-0020",
+          "LL-0039",
+          "LL-0012",
+          "LL-0037"
+        ],
+        "expected": [
+          "LL-0006",
+          "LL-0032"
+        ]
+      },
+      {
+        "id": "Q10",
+        "top_k": [
+          "LL-0039",
+          "LL-0020",
+          "LL-0001",
+          "LL-0024",
+          "LL-0013"
+        ],
+        "expected": [
+          "LL-0001",
+          "LL-0020",
+          "LL-0039"
+        ]
+      },
+      {
+        "id": "Q11",
+        "top_k": [
+          "LL-0019",
+          "LL-0030",
+          "LL-0036",
+          "LL-0027",
+          "LL-0016"
+        ],
+        "expected": [
+          "LL-0017",
+          "LL-0019"
+        ]
+      },
+      {
+        "id": "Q12",
+        "top_k": [
+          "LL-0014",
+          "LL-0028",
+          "LL-0031",
+          "LL-0012",
+          "LL-0025"
+        ],
+        "expected": [
+          "LL-0014",
+          "LL-0028"
+        ]
+      },
+      {
+        "id": "Q13",
+        "top_k": [
+          "LL-0007",
+          "LL-0042",
+          "LL-0011",
+          "LL-0027",
+          "LL-0001"
+        ],
+        "expected": [
+          "LL-0007",
+          "LL-0042"
+        ]
+      },
+      {
+        "id": "Q14",
+        "top_k": [
+          "LL-0025",
+          "LL-0034",
+          "LL-0038",
+          "LL-0008",
+          "LL-0004"
+        ],
+        "expected": []
+      },
+      {
+        "id": "Q15",
+        "top_k": [
+          "LL-0021",
+          "LL-0037",
+          "LL-0025",
+          "LL-0034",
+          "LL-0004"
+        ],
+        "expected": []
+      }
+    ]
+  },
+  "answers": {
+    "model": "claude-opus-5-6",
+    "citation_validity": 1.0,
+    "answer_hit_rate": 0.8461538461538461,
+    "no_answer_handling": 1.0,
+    "cost_usd": 0.097,
+    "answers": [
+      {
+        "id": "Q01",
+        "question": "How early should we order components that take months to deliver?",
+        "text": "Order long lead parts at risk as soon as the concept is frozen, rather than waiting for a later gate [LL-0023][LL-0022]. On Delta, the lens module was ordered only after QG1 and supplier allocation added 8 weeks [LL-0023]. On Cirrus, the image sensor was ordered only after QG2 and supplier allocation added 3 weeks [LL-0022]. If plans change, a cancelled order costs far less than the delay [LL-0023][LL-0022].",
+        "retrieved_ids": [
+          "LL-0023",
+          "LL-0022",
+          "LL-0018",
+          "LL-0008",
+          "LL-0004"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0023",
+            "LL-0022"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 933,
+          "output_tokens": 166
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q02",
+        "question": "What did other programmes learn about booking external certification test labs?",
+        "text": "Two programmes found that the external lab slot was the critical path, because lab capacity, not test duration, drove the date [LL-0035][LL-0003]. On Fjord, the external UL lab had no free slot for 3 weeks [LL-0035]. On Atlas, the external IK10 lab had no free slot for 6 weeks [LL-0003]. Both lessons say to book lab slots at concept freeze [LL-0035][LL-0003].",
+        "retrieved_ids": [
+          "LL-0035",
+          "LL-0003",
+          "LL-0024",
+          "LL-0007",
+          "LL-0027"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0035",
+            "LL-0003"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 861,
+          "output_tokens": 148
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q03",
+        "question": "A safety standard was revised in the middle of the project. How do we handle that next time?",
+        "text": "On Delta, a revision of the CE requirements during QG1 caught the team off guard and meant 6 extra weeks of testing [LL-0024]. Next time, make one person responsible for watching standard updates [LL-0024]. Also keep a buffer in the certification plan [LL-0024].",
+        "retrieved_ids": [
+          "LL-0024",
+          "LL-0020",
+          "LL-0027",
+          "LL-0013",
+          "LL-0001"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0024"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 840,
+          "output_tokens": 97
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q04",
+        "question": "One specialist is working for three programmes at once and everything waits for them. What helps?",
+        "text": "The lessons recommend agreeing priority rules for shared experts at programme start and making conflicts visible in the steering meeting [LL-0040][LL-0005][LL-0010]. The same situation arose on Fjord with the industrialisation lead, on Atlas with the mechanical lead and on Boreal with the hardware lead [LL-0040][LL-0005][LL-0010]. In each case the person was shared with two other programmes and became the bottleneck in QG0 [LL-0040][LL-0005][LL-0010].",
+        "retrieved_ids": [
+          "LL-0040",
+          "LL-0012",
+          "LL-0005",
+          "LL-0010",
+          "LL-0035"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0040",
+            "LL-0005",
+            "LL-0010"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 896,
+          "output_tokens": 174
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q05",
+        "question": "How do we avoid losing know-how when an engineer leaves the team?",
+        "text": "Pair people on critical topics and keep a decision log, so that key design decisions do not leave with one person [LL-0036][LL-0027][LL-0030][LL-0016]. When the firmware lead left Ember during QG1, key design decisions were not documented and recovery took 7 weeks [LL-0030]. The same thing happened when the firmware lead left Cirrus during QG5, where recovery took 4 weeks [LL-0016]. It is not limited to engineers: recovery took 7 weeks after the product manager left Fjord and 3 weeks after the quality lead left Delta [LL-0036][LL-0027].",
+        "retrieved_ids": [
+          "LL-0036",
+          "LL-0027",
+          "LL-0030",
+          "LL-0016",
+          "LL-0011"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0036",
+            "LL-0027",
+            "LL-0030",
+            "LL-0016"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 847,
+          "output_tokens": 206
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q06",
+        "question": "The chip vendor keeps missing the dates it promised for its drivers. What have we learned?",
+        "text": "SoC vendor drivers have arrived late on three programmes: 9 weeks after the promised date on Atlas, 4 weeks on Cirrus and 2 weeks on Boreal [LL-0004][LL-0018][LL-0008]. The lesson each time was to treat supplier software dates as risks, not commitments [LL-0004][LL-0018][LL-0008]. The lessons also say to ask for a feature maturity matrix every two weeks [LL-0004][LL-0018][LL-0008]. Because these dates should be handled as risks, it is also relevant that Atlas updated its risk register only before gate reviews, which let a memory risk grow unseen for 9 weeks, and the advice is to review the top ten risks every week [LL-0001].",
+        "retrieved_ids": [
+          "LL-0018",
+          "LL-0008",
+          "LL-0004",
+          "LL-0016",
+          "LL-0001"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0004",
+            "LL-0018",
+            "LL-0008",
+            "LL-0001"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 899,
+          "output_tokens": 251
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q07",
+        "question": "How can we catch electromagnetic compatibility problems before the formal test?",
+        "text": "Run a cheap pre-compliance EMC scan on the first prototypes, as was done on Boreal and Delta [LL-0009][LL-0026]. On Boreal, this found a weak margin on the memory interface [LL-0009]. On Delta, it found a weak margin on the image sensor interface [LL-0026]. In both cases the problem was fixed in the next board spin instead of after a failed formal test [LL-0009][LL-0026].",
+        "retrieved_ids": [
+          "LL-0009",
+          "LL-0026",
+          "LL-0024",
+          "LL-0034",
+          "LL-0038"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0009",
+            "LL-0026"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 887,
+          "output_tokens": 148
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q08",
+        "question": "Customers keep asking for new features late in development. How should we deal with that?",
+        "text": "The closest lesson is about how quickly change requests get decided: on Boreal, 4 change requests waited more than a month for a decision [LL-0013]. If you handle late customer features as change requests, give the change board a fixed weekly slot and set a decision deadline for every request [LL-0013]. The lessons do not cover how to limit late customer requests or how to decide which ones to accept.",
+        "retrieved_ids": [
+          "LL-0008",
+          "LL-0018",
+          "LL-0004",
+          "LL-0013",
+          "LL-0036"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0013"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 888,
+          "output_tokens": 206
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q09",
+        "question": "Why do our weekly reports look fine until suddenly everything is in trouble?",
+        "text": "The lessons do not mention weekly reports directly, but they do show how trouble can build up out of sight. On Cirrus, the risk register was updated only before gate reviews, so the heater risk grew unseen for 3 weeks [LL-0020]. The same thing happened on Fjord, where the memory risk grew unseen for 8 weeks [LL-0039]. Slow escalation can also delay action, as an issue with the main board on Boreal took 5 weeks to reach the supplier's management [LL-0012]. The lessons recommend reviewing the top ten risks every week and agreeing an escalation path with every key supplier at kick off [LL-0020][LL-0039][LL-0012].",
+        "retrieved_ids": [
+          "LL-0013",
+          "LL-0020",
+          "LL-0039",
+          "LL-0012",
+          "LL-0037"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0020",
+            "LL-0039",
+            "LL-0012"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 846,
+          "output_tokens": 310
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q10",
+        "question": "How often should the risk register really be reviewed?",
+        "text": "The top ten risks should be reviewed every week, not just before gate reviews [LL-0039][LL-0020][LL-0001]. On Fjord, updating the register only before gates let the memory risk grow unseen for 8 weeks [LL-0039]. The same habit let the heater risk grow unseen for 3 weeks on Cirrus [LL-0020] and the memory risk for 9 weeks on Atlas [LL-0001]. The lessons do not say how often to review risks outside the top ten.",
+        "retrieved_ids": [
+          "LL-0039",
+          "LL-0020",
+          "LL-0001",
+          "LL-0024",
+          "LL-0013"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0039",
+            "LL-0020",
+            "LL-0001"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 824,
+          "output_tokens": 166
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q11",
+        "question": "What happened in our first production pilot, and what should we plan for?",
+        "text": "The first pilot run of the indoor dome camera reached only 83% yield [LL-0019]. You should agree a yield learning plan with the manufacturing partner and budget for a second pilot run [LL-0019].",
+        "retrieved_ids": [
+          "LL-0019",
+          "LL-0030",
+          "LL-0036",
+          "LL-0027",
+          "LL-0016"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0019"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 849,
+          "output_tokens": 70
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q12",
+        "question": "Component prices went up and the product cost is now above target. Any lessons?",
+        "text": "Yes, two programmes had the same problem during QG1. On Boreal, a 5% price increase on the main board pushed the bill of materials above target [LL-0014]. On Delta, an 8% price increase on the IR illuminator did the same [LL-0028]. Both lessons recommend locking volume agreements for the top ten BOM items before design freeze [LL-0014][LL-0028].",
+        "retrieved_ids": [
+          "LL-0014",
+          "LL-0028",
+          "LL-0031",
+          "LL-0012",
+          "LL-0025"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0014",
+            "LL-0028"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 873,
+          "output_tokens": 129
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q13",
+        "question": "How do we make sure gate review decisions and their conditions are not forgotten?",
+        "text": "Record every gate decision in writing with its conditions, owners and due dates [LL-0007][LL-0042]. Then review the open conditions at the next steering meeting [LL-0007][LL-0042]. This matters because on both Boreal (at QG0) and Fjord (at QG1) the conditions were only agreed verbally, and three of them were forgotten each time [LL-0007][LL-0042].",
+        "retrieved_ids": [
+          "LL-0007",
+          "LL-0042",
+          "LL-0011",
+          "LL-0027",
+          "LL-0001"
+        ],
+        "citations": {
+          "cited": [
+            "LL-0007",
+            "LL-0042"
+          ],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 861,
+          "output_tokens": 132
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q14",
+        "question": "What is our company policy for storing customer video recordings under GDPR?",
+        "text": "No relevant lessons found.",
+        "retrieved_ids": [
+          "LL-0025",
+          "LL-0034",
+          "LL-0038",
+          "LL-0008",
+          "LL-0004"
+        ],
+        "citations": {
+          "cited": [],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 906,
+          "output_tokens": 11
+        },
+        "grounded": true
+      },
+      {
+        "id": "Q15",
+        "question": "Which cloud provider should we choose for the video analytics backend?",
+        "text": "No relevant lessons found.",
+        "retrieved_ids": [
+          "LL-0021",
+          "LL-0037",
+          "LL-0025",
+          "LL-0034",
+          "LL-0004"
+        ],
+        "citations": {
+          "cited": [],
+          "unknown": [],
+          "outside_context": [],
+          "valid": true
+        },
+        "stop_reason": "end_turn",
+        "usage": {
+          "input_tokens": 912,
+          "output_tokens": 11
+        },
+        "grounded": true
+      }
+    ]
+  }
+}

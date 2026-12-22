@@ -13,7 +13,7 @@ Effort assumes about 4 to 6 hours a week alongside a full time job and a job sea
 | M0 | S0 synthetic dataset | 22 Dec 2026 | ✅ Done |
 | M1 | S1 portfolio health | 4 Jan 2027 | ✅ Done |
 | M2 | S2 risk early warning | 11 Jan 2027 | ✅ Done |
-| M3 | S3 lessons search (RAG) | 25 Jan 2027 | Answers cite lesson IDs; retrieval hit rate measured |
+| M3 | S3 lessons search (RAG) | 25 Jan 2027 | ✅ Done |
 | M4 | S4 steering brief | 8 Feb 2027 | Brief generated with every sentence cited and validated |
 | M5 | S5 web app and launch | 22 Feb 2027 | App deployed, demo GIF in README, LinkedIn post published |
 
@@ -42,12 +42,12 @@ the CV and LinkedIn after M3; publish the LinkedIn post at M5.
 - [x] README: example alert table
 
 ## M3 · S3 lessons search (RAG)
-- [ ] Decide embeddings: local sentence-transformers (default) or an API
-- [ ] `src/portfolio_pulse/lessons_rag.py`: build index, retrieve top k, answer with Claude
-- [ ] `src/portfolio_pulse/citations.py`: extract cited IDs and check they exist
-- [ ] `eval/questions.yaml`: 15 test questions, each with the lesson IDs it should find
-- [ ] Report retrieval hit rate and citation validity in the README
-- [ ] Prompt rule: answer only from retrieved lessons; say so when nothing is relevant
+- [x] Decide embeddings: local sentence-transformers (all-MiniLM-L6-v2)
+- [x] `src/portfolio_pulse/lessons_rag.py`: build index, retrieve top k, answer with Claude
+- [x] `src/portfolio_pulse/citations.py`: extract cited IDs and check they exist
+- [x] `eval/questions.yaml`: 15 test questions, each with the lesson IDs it should find
+- [x] Report retrieval hit rate and citation validity in the README
+- [x] Prompt rule: answer only from retrieved lessons; say so when nothing is relevant
 
 ## M4 · S4 steering brief
 - [ ] `src/portfolio_pulse/brief.py`: build structured context from S1, S2 and S3

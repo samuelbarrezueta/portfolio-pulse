@@ -30,6 +30,7 @@ python scripts/generate_dataset.py      # regenerate data/raw/
 pytest                                  # run tests (from S1 onwards)
 python scripts/make_charts.py           # redraw the README chart
 python scripts/list_alerts.py           # print S2 alerts as Markdown
+python eval/run_eval.py [--with-claude] # S3 evaluation; --with-claude costs about $0.10
 streamlit run app/streamlit_app.py      # run the app (S5)
 ```
 
@@ -37,7 +38,8 @@ streamlit run app/streamlit_app.py      # run the app (S5)
 - S0 synthetic dataset: done.
 - S1 portfolio health: done (`data.py`, `health.py`, `scripts/make_charts.py`, tests).
 - S2 risk early warning: done (`early_warning.py`, `scripts/list_alerts.py`, tests).
-- Next: S3 lessons search (RAG) in `src/portfolio_pulse/lessons_rag.py`.
+- S3 lessons search: done (`lessons_rag.py`, `citations.py`, `eval/`; Claude Opus 5.6).
+- Next: S4 steering brief in `src/portfolio_pulse/brief.py`, reusing `citations.py`.
 
 ## Conventions
 - Python 3.11+, type hints, small pure functions that are easy to test.
