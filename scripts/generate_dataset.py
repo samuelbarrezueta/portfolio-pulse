@@ -98,34 +98,87 @@ CERTS = ["UL", "CE", "ATEX", "IP67", "IK10", "FCC"]
 FEATURES = ["edge analytics", "a new streaming profile", "dual network ports",
             "a new mounting option", "cloud onboarding", "audio support"]
 
+# Lesson templates: (earliest gate, category, title, lesson). A programme only learns a lesson
+# once it has passed that gate. Placeholders are filled per programme with their own random
+# stream, so every lesson reads differently.
 LESSON_TEMPLATES = [
-    ("Supply chain", "Ordering {part} only after {gate} cost us weeks",
-     "Order long lead parts at risk as soon as the concept is frozen; the cost of a cancelled order was far below the cost of the delay."),
-    ("Supply chain", "Second source for {part} saved the pilot run",
-     "Qualifying a second source in parallel felt expensive, but it protected the pilot when the main supplier went on allocation."),
-    ("Technical", "Climate chamber testing found the {part} issue too late",
-     "Run thermal tests on the first prototypes, not the validation units. Late thermal findings forced a board respin."),
-    ("Technical", "SoC supplier roadmap was more optimistic than reality",
-     "Treat supplier software dates as risks, not commitments. Ask for a feature maturity matrix every two weeks."),
-    ("Certification", "{cert} lab slot was the critical path",
-     "Book external lab slots at concept freeze. Lab capacity, not test duration, drove the date."),
-    ("Certification", "Pre compliance scans paid for themselves",
-     "A cheap pre compliance EMC scan on early prototypes avoided a failed formal test."),
-    ("Resources", "Shared {role} became a bottleneck",
-     "Agree priority rules for shared experts at programme start, and make conflicts visible in the steering meeting."),
-    ("Industrialisation", "Pilot run readiness was assumed, not checked",
-     "Hold a joint readiness review with the manufacturing partner four weeks before every pilot run."),
-    ("Industrialisation", "Test fixture design started too late",
-     "Start test fixture design from frozen interface drawings, in parallel with the design verification phase."),
-    ("Scope", "Late scope change on {feature} was accepted without impact analysis",
-     "Every scope change goes through change control with a schedule, cost and risk impact, even when it looks small."),
-    ("Governance", "Gate review decisions were not written down",
-     "Record every gate decision with conditions, owners and due dates, and review open conditions at the next steering meeting."),
-    ("Governance", "Risk register was updated only before gate reviews",
-     "Review the top ten risks every week. A register updated only for gates hides how risks really evolve."),
-    ("Communication", "Status reports were green until they were red",
-     "Use trend arrows and confidence levels, not only a colour. Ask what would have to happen for the status to turn amber."),
+    ("QG1", "Supply chain", "Late {part} order cost {weeks} weeks",
+     "On {name}, the {part} was ordered only after {gate} and supplier allocation added {weeks} weeks. "
+     "Order long lead parts at risk as soon as the concept is frozen; a cancelled order costs far less than the delay."),
+    ("QG3", "Supply chain", "Second source for the {part} protected the pilot run",
+     "On {name}, qualifying a second {part} supplier in parallel felt expensive, but it kept the pilot run "
+     "on plan when the main supplier went on allocation."),
+    ("QG1", "Supply chain", "{part} price rise pushed the BOM over target",
+     "On {name}, a {pct}% price increase on the {part} pushed the bill of materials above target during {gate}. "
+     "Lock volume agreements for the top ten BOM items before design freeze."),
+    ("QG2", "Supply chain", "Supplier changed the {part} without telling us",
+     "A silent change to the {part} on {name} caused failures in validation and cost {weeks} weeks. "
+     "Put a change notification clause in every supplier agreement and retest after any part change."),
+    ("QG2", "Technical", "Thermal problem with the {part} found too late",
+     "On {name}, climate chamber tests on validation units found the {part} overheating, which forced a board "
+     "respin and {weeks} weeks of delay. Run thermal tests on the first prototypes, not the validation units."),
+    ("QG1", "Technical", "SoC vendor software arrived late",
+     "On {name}, the SoC vendor delivered the {part} driver {weeks} weeks after the promised date. Treat supplier "
+     "software dates as risks, not commitments, and ask for a feature maturity matrix every two weeks."),
+    ("QG2", "Technical", "Image tuning needed an unplanned extra round",
+     "{name} needed an extra image quality tuning iteration before {gate} that nobody had planned. "
+     "Reserve a tuning sprint for every new sensor or lens combination."),
+    ("QG1", "Technical", "Early EMC scan found a weak margin",
+     "A cheap pre compliance EMC scan on the first {name} prototypes found a weak margin on the {part} interface. "
+     "It was fixed in the next board spin instead of after a failed formal test."),
+    ("QG1", "Certification", "{cert} lab slot was the critical path",
+     "On {name}, the external {cert} lab had no free slot for {weeks} weeks. Book lab slots at concept freeze: "
+     "lab capacity, not test duration, drove the date."),
+    ("QG1", "Certification", "{cert} standard update caught us off guard",
+     "A revision of the {cert} requirements during {gate} on {name} meant {weeks} extra weeks of testing. "
+     "Make one person responsible for watching standard updates and keep a buffer in the certification plan."),
+    ("QG2", "Certification", "Late design change invalidated the {cert} pre test",
+     "A small mechanical change to the {product} after {gate} invalidated the {cert} pre test results. "
+     "Freeze certification relevant design items and route every change through the certification engineer."),
+    ("QG0", "Resources", "Shared {role} became the bottleneck",
+     "On {name}, the {role} was shared with two other programmes and became the bottleneck in {gate}. "
+     "Agree priority rules for shared experts at programme start and make conflicts visible in the steering meeting."),
+    ("QG0", "Resources", "Knowledge left with the {role}",
+     "When the {role} left {name} during {gate}, key design decisions were not documented and recovery took "
+     "{weeks} weeks. Pair people on critical topics and keep a decision log."),
+    ("QG3", "Industrialisation", "Pilot run readiness was assumed, not checked",
+     "On {name}, the manufacturing partner was not ready for the pilot run, which slipped {weeks} weeks. "
+     "Hold a joint readiness review with the partner four weeks before every pilot run."),
+    ("QG3", "Industrialisation", "Test fixture for the {part} came too late",
+     "The end of line test fixture for the {part} on {name} was designed too late and delayed the pilot by "
+     "{weeks} weeks. Start fixture design from frozen interface drawings, in parallel with design verification."),
+    ("QG3", "Industrialisation", "First pilot run yield was only {yield_pct}%",
+     "The first pilot run of the {product} reached only {yield_pct}% yield. Agree a yield learning plan with "
+     "the manufacturing partner and budget for a second pilot run."),
+    ("QG1", "Scope", "Late request for {feature} accepted without analysis",
+     "On {name}, a late request for {feature} was accepted without an impact analysis and cost {weeks} weeks. "
+     "Every scope change goes through change control with schedule, cost and risk impact, even when it looks small."),
+    ("QG1", "Scope", "Unclear acceptance criteria for {feature}",
+     "Acceptance criteria for {feature} on {name} were never written down, so validation in {gate} turned "
+     "into a debate. Freeze acceptance criteria with Product Management before design starts."),
+    ("QG0", "Governance", "{gate} decisions were not written down",
+     "On {name}, the {gate} conditions were agreed verbally and three of them were forgotten. Record every gate "
+     "decision with conditions, owners and due dates, and review open conditions at the next steering meeting."),
+    ("QG0", "Governance", "Risk register was updated only before gates",
+     "The {name} risk register was updated only before gate reviews, so the {part} risk grew unseen for "
+     "{weeks} weeks. Review the top ten risks every week."),
+    ("QG0", "Governance", "Change requests waited weeks for a decision",
+     "On {name}, {count} change requests waited more than a month for a decision. Give the change board a fixed "
+     "weekly slot and a decision deadline for every request."),
+    ("QG0", "Communication", "Status was green until it was red",
+     "{name} reported green for weeks and then jumped to red just before {gate}. Use trend arrows and confidence "
+     "levels, not only a colour, and ask what would have to happen for the status to turn amber."),
+    ("QG0", "Communication", "Supplier escalation went through too many layers",
+     "An issue with the {part} on {name} took {weeks} weeks to reach the supplier's management. "
+     "Agree an escalation path with every key supplier at kick off."),
+    ("QG0", "Communication", "Steering committee heard about the problem too late",
+     "The steering committee learned about the {part} problem on {name} only at {gate}. Send a one page brief "
+     "every two weeks that lists the decisions needed, not only progress."),
 ]
+
+# Size of the original 13-template list; the main random stream still draws from a list of
+# this size so that every table except lessons stays identical to earlier versions.
+_LEGACY_LESSON_TEMPLATE_COUNT = 13
 
 
 @dataclass
@@ -152,6 +205,11 @@ def fake_person(rng: random.Random) -> str:
     return f"{rng.choice(first)} {rng.choice(last)}"
 
 
+def first_upper(text: str) -> str:
+    """Capitalise only the first letter: 'image sensor price rise' -> 'Image sensor price rise'."""
+    return text[:1].upper() + text[1:]
+
+
 def fill(text: str, rng: random.Random, gate: str) -> str:
     return text.format(part=rng.choice(PARTS), cert=rng.choice(CERTS), role=rng.choice(ROLES[1:]),
                        feature=rng.choice(FEATURES), gate=gate)
@@ -160,6 +218,7 @@ def fill(text: str, rng: random.Random, gate: str) -> str:
 def generate(seed: int, today: date) -> dict[str, list[dict]]:
     rng = random.Random(seed)
     review_rng = random.Random(f"reviews-{seed}")  # separate stream for risk review dates
+    lesson_rng = random.Random(f"lessons-{seed}")  # separate stream for lesson texts
     programmes, gates, risks, changes, lessons, reports = [], [], [], [], [], []
     risk_n = change_n = lesson_n = 0
 
@@ -247,16 +306,36 @@ def generate(seed: int, today: date) -> dict[str, list[dict]]:
                 "raised_date": (start + timedelta(days=rng.randint(30, max(31, (today - start).days)))).isoformat(),
             })
 
-        # Lessons learned (free text, for the RAG part of the app)
-        for _ in range(rng.randint(5, 9)):
+        # Lessons learned (free text, for the RAG part of the app). The main stream keeps its
+        # original draws (count, impact, date); the text comes from the separate lesson stream.
+        gate_codes = [g for g, _ in GATES]
+        reached = gate_codes.index(current_gate)
+        possible = [i for i, t in enumerate(LESSON_TEMPLATES) if gate_codes.index(t[0]) <= reached]
+        n_lessons = rng.randint(5, 9)
+        picks = lesson_rng.sample(possible, n_lessons)
+        for pick in picks:
             lesson_n += 1
-            cat, title, body = rng.choice(LESSON_TEMPLATES)
-            gate = rng.choice([g for g, _ in GATES])
+            rng.choice(range(_LEGACY_LESSON_TEMPLATE_COUNT))  # legacy draws, results unused
+            rng.choice([g for g, _ in GATES])
+            for _ in range(2):
+                fill("", rng, "")
+            impact = rng.choice(["Low", "Medium", "High"])
+            recorded = start + timedelta(days=rng.randint(0, max(1, (today - start).days)))
+            earliest, cat, title, body = LESSON_TEMPLATES[pick]
+            phase = lesson_rng.choice(gate_codes[gate_codes.index(earliest):reached + 1])
+            details = {
+                "name": name, "product": product.lower(), "gate": phase,
+                "part": lesson_rng.choice(PARTS), "cert": lesson_rng.choice(CERTS),
+                "role": lesson_rng.choice(ROLES[1:]).lower(), "feature": lesson_rng.choice(FEATURES),
+                "weeks": max(1, round(lesson_rng.gauss(2 + roughness * 10, 2))),
+                "pct": lesson_rng.randint(5, 15), "yield_pct": lesson_rng.randint(60, 85),
+                "count": lesson_rng.randint(3, 8),
+            }
             lessons.append({
                 "lesson_id": f"LL-{lesson_n:04d}", "programme_id": pid, "category": cat,
-                "phase": gate, "title": fill(title, rng, gate), "lesson": fill(body, rng, gate),
-                "impact": rng.choice(["Low", "Medium", "High"]),
-                "recorded_date": (start + timedelta(days=rng.randint(0, max(1, (today - start).days)))).isoformat(),
+                "phase": phase, "title": first_upper(title.format(**details)),
+                "lesson": body.format(**details),
+                "impact": impact, "recorded_date": recorded.isoformat(),
             })
 
         # Weekly status reports for the last 12 weeks

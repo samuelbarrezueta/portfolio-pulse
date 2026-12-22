@@ -56,8 +56,8 @@ The reference date ("today") is fixed at 2026-12-01 by default so that the data 
 | lesson_id | Key, for example `LL-0001` |
 | programme_id | Link to programmes |
 | category | Supply chain, Technical, Certification, Resources, Industrialisation, Scope, Governance, Communication |
-| phase | Gate phase where the lesson was learned |
-| title, lesson | Free text; `lesson` is the field to embed for search |
+| phase | Gate phase where the lesson was learned; never later than the programme's current gate |
+| title, lesson | Free text; `lesson` is the field to embed for search. Every lesson is distinct: 24 templates filled with programme specific details (part, gate, weeks lost) |
 | impact | Low, Medium or High |
 | recorded_date | Date |
 
