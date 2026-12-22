@@ -166,18 +166,22 @@ def generate(seed: int, today: date) -> dict[str, list[dict]]:
         pid = f"PRG-{code}"
         start = today - timedelta(days=rng.randint(120, 520))
         planned_end = start + timedelta(days=months * 30)
-        # Rougher programmes slip more and spend more
-        slip_days = int(rng.gauss(roughness * 90, 20))
+        # Rougher programmes slip more and spend more. The end-date slip comes from the
+        # gate drift below (forecast_end = QG5 forecast); this draw is kept only so the
+        # random stream, and therefore every other value in the dataset, stays unchanged.
+        rng.gauss(roughness * 90, 20)
         cost_factor = rng.gauss(1 + roughness * 0.12, 0.03)
 
         # Gate plan spread across the programme
         gate_fracs = [0.0, 0.15, 0.40, 0.65, 0.85, 1.0]
         current_gate = "QG0"
         drift = 0
+        forecast_end = planned_end
         for (gcode, gname), frac in zip(GATES, gate_fracs):
             planned = start + timedelta(days=int(frac * months * 30))
             drift += int(max(0, rng.gauss(roughness * 25, 10))) if frac > 0 else 0
             forecast = planned + timedelta(days=drift)
+            forecast_end = forecast  # the last gate (QG5) is the end of the programme
             if forecast <= today:
                 outcome = rng.choices(["Passed", "Passed with conditions", "Failed then passed"],
                                       weights=[1 - roughness, roughness * 0.8, roughness * 0.2])[0]
@@ -195,7 +199,7 @@ def generate(seed: int, today: date) -> dict[str, list[dict]]:
         status = "Green" if roughness < 0.3 else ("Amber" if roughness < 0.6 else "Red")
         programmes.append(asdict(Programme(
             pid, name, product, COMPANY, fake_person(rng), budget, start.isoformat(),
-            planned_end.isoformat(), (planned_end + timedelta(days=slip_days)).isoformat(),
+            planned_end.isoformat(), forecast_end.isoformat(),
             actual_cost, status, current_gate)))
 
         # Risks: rougher programmes carry more and bigger risks

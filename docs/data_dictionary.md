@@ -12,7 +12,7 @@ The reference date ("today") is fixed at 2026-12-01 by default so that the data 
 | programme_manager | Invented name |
 | budget_keur | Approved budget in thousand EUR |
 | planned_start, planned_end | Baseline dates |
-| forecast_end | Current forecast of the end date |
+| forecast_end | Current forecast of the end date; always equal to the QG5 forecast (or actual) date in gates.csv |
 | actual_cost_keur | Cost to date |
 | status | Overall status: Green, Amber or Red |
 | current_gate | Last gate passed |
