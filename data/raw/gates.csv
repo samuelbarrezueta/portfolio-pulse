@@ -1,0 +1,37 @@
+programme_id,gate,gate_name,planned_date,forecast_date,actual_date,outcome,slip_days
+PRG-ATL,QG0,Idea approved,2025-09-10,2025-09-10,2025-09-10,Passed,0
+PRG-ATL,QG1,Concept frozen,2026-01-05,2026-01-21,2026-01-21,Passed with conditions,16
+PRG-ATL,QG2,Design verified,2026-07-19,2026-08-21,2026-08-21,Passed with conditions,33
+PRG-ATL,QG3,Product validated,2027-01-30,2027-03-15,,Planned,44
+PRG-ATL,QG4,Ready for serial production,2027-07-04,2027-08-29,,Planned,56
+PRG-ATL,QG5,Launch and handover,2027-10-30,2028-01-13,,Planned,75
+PRG-BOR,QG0,Idea approved,2026-06-23,2026-06-23,2026-06-23,Passed,0
+PRG-BOR,QG1,Concept frozen,2026-09-21,2026-10-02,2026-10-02,Failed then passed,11
+PRG-BOR,QG2,Design verified,2027-02-18,2027-03-10,,Planned,20
+PRG-BOR,QG3,Product validated,2027-07-18,2027-08-19,,Planned,32
+PRG-BOR,QG4,Ready for serial production,2027-11-15,2027-12-28,,Planned,43
+PRG-BOR,QG5,Launch and handover,2028-02-13,2028-04-03,,Planned,50
+PRG-CIR,QG0,Idea approved,2025-09-02,2025-09-02,2025-09-02,Passed,0
+PRG-CIR,QG1,Concept frozen,2025-11-04,2025-11-11,2025-11-11,Passed,7
+PRG-CIR,QG2,Design verified,2026-02-17,2026-02-28,2026-02-28,Passed,11
+PRG-CIR,QG3,Product validated,2026-06-02,2026-07-06,2026-07-06,Passed,34
+PRG-CIR,QG4,Ready for serial production,2026-08-25,2026-09-28,2026-09-28,Passed,34
+PRG-CIR,QG5,Launch and handover,2026-10-27,2026-11-30,2026-11-30,Passed,34
+PRG-DEL,QG0,Idea approved,2026-05-19,2026-05-19,2026-05-19,Passed,0
+PRG-DEL,QG1,Concept frozen,2026-08-07,2026-08-13,2026-08-13,Passed,6
+PRG-DEL,QG2,Design verified,2026-12-21,2027-01-05,,Planned,15
+PRG-DEL,QG3,Product validated,2027-05-05,2027-06-08,,Planned,34
+PRG-DEL,QG4,Ready for serial production,2027-08-20,2027-10-14,,Planned,55
+PRG-DEL,QG5,Launch and handover,2027-11-10,2028-01-18,,Planned,69
+PRG-EMB,QG0,Idea approved,2026-03-23,2026-03-23,2026-03-23,Passed,0
+PRG-EMB,QG1,Concept frozen,2026-07-08,2026-07-30,2026-07-30,Passed with conditions,22
+PRG-EMB,QG2,Design verified,2027-01-05,2027-02-18,,Planned,44
+PRG-EMB,QG3,Product validated,2027-07-04,2027-08-17,,Planned,44
+PRG-EMB,QG4,Ready for serial production,2027-11-25,2028-01-23,,Planned,59
+PRG-EMB,QG5,Launch and handover,2028-03-12,2028-05-23,,Planned,72
+PRG-FJO,QG0,Idea approved,2026-06-05,2026-06-05,2026-06-05,Passed with conditions,0
+PRG-FJO,QG1,Concept frozen,2026-09-12,2026-10-08,2026-10-08,Passed,26
+PRG-FJO,QG2,Design verified,2027-02-24,2027-04-09,,Planned,44
+PRG-FJO,QG3,Product validated,2027-08-08,2027-10-10,,Planned,63
+PRG-FJO,QG4,Ready for serial production,2027-12-18,2028-03-08,,Planned,81
+PRG-FJO,QG5,Launch and handover,2028-03-26,2028-07-10,,Planned,106

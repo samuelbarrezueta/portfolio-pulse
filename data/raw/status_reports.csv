@@ -1,0 +1,73 @@
+programme_id,week_ending,overall,schedule,cost,summary
+PRG-ATL,2026-09-08,Amber,Amber,Green,Atlas: steady progress on software; next milestone QG2 follow up.
+PRG-ATL,2026-09-15,Amber,Amber,Amber,Atlas: progress slower than plan on firmware; next milestone QG2 follow up.
+PRG-ATL,2026-09-22,Amber,Amber,Green,Atlas: waiting on supplier input on hardware; next milestone QG2 follow up.
+PRG-ATL,2026-09-29,Amber,Amber,Green,Atlas: steady progress on purchasing; next milestone QG2 follow up.
+PRG-ATL,2026-10-06,Amber,Amber,Green,Atlas: waiting on supplier input on purchasing; next milestone QG2 follow up.
+PRG-ATL,2026-10-13,Amber,Amber,Amber,Atlas: waiting on supplier input on mechanics; next milestone QG2 follow up.
+PRG-ATL,2026-10-20,Amber,Amber,Amber,Atlas: waiting on supplier input on quality; next milestone QG2 follow up.
+PRG-ATL,2026-10-27,Amber,Amber,Amber,Atlas: waiting on supplier input on software; next milestone QG2 follow up.
+PRG-ATL,2026-11-03,Amber,Amber,Amber,Atlas: waiting on supplier input on hardware; next milestone QG2 follow up.
+PRG-ATL,2026-11-10,Amber,Amber,Green,Atlas: progress slower than plan on hardware; next milestone QG2 follow up.
+PRG-ATL,2026-11-17,Amber,Amber,Amber,Atlas: waiting on supplier input on quality; next milestone QG2 follow up.
+PRG-ATL,2026-11-24,Amber,Amber,Green,Atlas: waiting on supplier input on industrialisation; next milestone QG2 follow up.
+PRG-BOR,2026-09-08,Amber,Amber,Amber,Boreal: progress slower than plan on quality; next milestone QG1 follow up.
+PRG-BOR,2026-09-15,Amber,Amber,Amber,Boreal: recovery actions running on certification; next milestone QG1 follow up.
+PRG-BOR,2026-09-22,Amber,Amber,Green,Boreal: steady progress on certification; next milestone QG1 follow up.
+PRG-BOR,2026-09-29,Amber,Amber,Amber,Boreal: waiting on supplier input on quality; next milestone QG1 follow up.
+PRG-BOR,2026-10-06,Amber,Amber,Amber,Boreal: recovery actions running on firmware; next milestone QG1 follow up.
+PRG-BOR,2026-10-13,Amber,Amber,Green,Boreal: waiting on supplier input on quality; next milestone QG1 follow up.
+PRG-BOR,2026-10-20,Amber,Amber,Green,Boreal: steady progress on quality; next milestone QG1 follow up.
+PRG-BOR,2026-10-27,Amber,Amber,Amber,Boreal: waiting on supplier input on industrialisation; next milestone QG1 follow up.
+PRG-BOR,2026-11-03,Amber,Amber,Amber,Boreal: steady progress on hardware; next milestone QG1 follow up.
+PRG-BOR,2026-11-10,Amber,Amber,Amber,Boreal: steady progress on mechanics; next milestone QG1 follow up.
+PRG-BOR,2026-11-17,Amber,Amber,Green,Boreal: waiting on supplier input on quality; next milestone QG1 follow up.
+PRG-BOR,2026-11-24,Amber,Amber,Green,Boreal: progress slower than plan on purchasing; next milestone QG1 follow up.
+PRG-CIR,2026-09-08,Green,Green,Green,Cirrus: progress slower than plan on industrialisation; next milestone QG5 follow up.
+PRG-CIR,2026-09-15,Green,Green,Green,Cirrus: recovery actions running on certification; next milestone QG5 follow up.
+PRG-CIR,2026-09-22,Green,Green,Green,Cirrus: waiting on supplier input on software; next milestone QG5 follow up.
+PRG-CIR,2026-09-29,Green,Amber,Green,Cirrus: recovery actions running on hardware; next milestone QG5 follow up.
+PRG-CIR,2026-10-06,Green,Green,Green,Cirrus: steady progress on industrialisation; next milestone QG5 follow up.
+PRG-CIR,2026-10-13,Green,Green,Green,Cirrus: waiting on supplier input on software; next milestone QG5 follow up.
+PRG-CIR,2026-10-20,Green,Green,Green,Cirrus: waiting on supplier input on quality; next milestone QG5 follow up.
+PRG-CIR,2026-10-27,Green,Green,Green,Cirrus: waiting on supplier input on quality; next milestone QG5 follow up.
+PRG-CIR,2026-11-03,Green,Green,Green,Cirrus: progress slower than plan on hardware; next milestone QG5 follow up.
+PRG-CIR,2026-11-10,Green,Green,Green,Cirrus: progress slower than plan on software; next milestone QG5 follow up.
+PRG-CIR,2026-11-17,Amber,Amber,Amber,Cirrus: waiting on supplier input on certification; next milestone QG5 follow up.
+PRG-CIR,2026-11-24,Amber,Amber,Amber,Cirrus: recovery actions running on mechanics; next milestone QG5 follow up.
+PRG-DEL,2026-09-08,Amber,Amber,Amber,Delta: steady progress on software; next milestone QG1 follow up.
+PRG-DEL,2026-09-15,Amber,Amber,Amber,Delta: waiting on supplier input on certification; next milestone QG1 follow up.
+PRG-DEL,2026-09-22,Amber,Amber,Green,Delta: steady progress on hardware; next milestone QG1 follow up.
+PRG-DEL,2026-09-29,Amber,Amber,Amber,Delta: recovery actions running on industrialisation; next milestone QG1 follow up.
+PRG-DEL,2026-10-06,Amber,Amber,Green,Delta: progress slower than plan on certification; next milestone QG1 follow up.
+PRG-DEL,2026-10-13,Amber,Amber,Green,Delta: progress slower than plan on certification; next milestone QG1 follow up.
+PRG-DEL,2026-10-20,Amber,Amber,Amber,Delta: steady progress on quality; next milestone QG1 follow up.
+PRG-DEL,2026-10-27,Amber,Amber,Amber,Delta: progress slower than plan on purchasing; next milestone QG1 follow up.
+PRG-DEL,2026-11-03,Amber,Amber,Green,Delta: steady progress on purchasing; next milestone QG1 follow up.
+PRG-DEL,2026-11-10,Amber,Amber,Amber,Delta: waiting on supplier input on quality; next milestone QG1 follow up.
+PRG-DEL,2026-11-17,Amber,Amber,Green,Delta: waiting on supplier input on mechanics; next milestone QG1 follow up.
+PRG-DEL,2026-11-24,Amber,Amber,Green,Delta: recovery actions running on hardware; next milestone QG1 follow up.
+PRG-EMB,2026-09-08,Red,Red,Red,Ember: recovery actions running on hardware; next milestone QG1 follow up.
+PRG-EMB,2026-09-15,Red,Red,Red,Ember: recovery actions running on firmware; next milestone QG1 follow up.
+PRG-EMB,2026-09-22,Red,Red,Red,Ember: progress slower than plan on software; next milestone QG1 follow up.
+PRG-EMB,2026-09-29,Red,Red,Green,Ember: progress slower than plan on purchasing; next milestone QG1 follow up.
+PRG-EMB,2026-10-06,Red,Red,Green,Ember: waiting on supplier input on hardware; next milestone QG1 follow up.
+PRG-EMB,2026-10-13,Red,Red,Green,Ember: waiting on supplier input on purchasing; next milestone QG1 follow up.
+PRG-EMB,2026-10-20,Green,Green,Green,Ember: steady progress on firmware; next milestone QG1 follow up.
+PRG-EMB,2026-10-27,Green,Amber,Green,Ember: recovery actions running on quality; next milestone QG1 follow up.
+PRG-EMB,2026-11-03,Green,Green,Green,Ember: waiting on supplier input on quality; next milestone QG1 follow up.
+PRG-EMB,2026-11-10,Green,Amber,Green,Ember: steady progress on quality; next milestone QG1 follow up.
+PRG-EMB,2026-11-17,Green,Green,Green,Ember: recovery actions running on firmware; next milestone QG1 follow up.
+PRG-EMB,2026-11-24,Green,Green,Green,Ember: progress slower than plan on industrialisation; next milestone QG1 follow up.
+PRG-FJO,2026-09-08,Amber,Amber,Amber,Fjord: waiting on supplier input on quality; next milestone QG1 follow up.
+PRG-FJO,2026-09-15,Amber,Amber,Amber,Fjord: steady progress on mechanics; next milestone QG1 follow up.
+PRG-FJO,2026-09-22,Amber,Amber,Amber,Fjord: progress slower than plan on purchasing; next milestone QG1 follow up.
+PRG-FJO,2026-09-29,Amber,Amber,Amber,Fjord: progress slower than plan on quality; next milestone QG1 follow up.
+PRG-FJO,2026-10-06,Amber,Amber,Green,Fjord: steady progress on quality; next milestone QG1 follow up.
+PRG-FJO,2026-10-13,Amber,Amber,Amber,Fjord: progress slower than plan on certification; next milestone QG1 follow up.
+PRG-FJO,2026-10-20,Amber,Amber,Green,Fjord: steady progress on firmware; next milestone QG1 follow up.
+PRG-FJO,2026-10-27,Red,Red,Red,Fjord: waiting on supplier input on hardware; next milestone QG1 follow up.
+PRG-FJO,2026-11-03,Red,Amber,Red,Fjord: progress slower than plan on quality; next milestone QG1 follow up.
+PRG-FJO,2026-11-10,Red,Red,Red,Fjord: steady progress on software; next milestone QG1 follow up.
+PRG-FJO,2026-11-17,Red,Red,Red,Fjord: recovery actions running on firmware; next milestone QG1 follow up.
+PRG-FJO,2026-11-24,Red,Amber,Green,Fjord: steady progress on quality; next milestone QG1 follow up.
