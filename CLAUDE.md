@@ -29,13 +29,15 @@ pip install -r requirements.txt         # into .venv; installs the package in ed
 python scripts/generate_dataset.py      # regenerate data/raw/
 pytest                                  # run tests (from S1 onwards)
 python scripts/make_charts.py           # redraw the README chart
+python scripts/list_alerts.py           # print S2 alerts as Markdown
 streamlit run app/streamlit_app.py      # run the app (S5)
 ```
 
 ## Current status
 - S0 synthetic dataset: done.
 - S1 portfolio health: done (`data.py`, `health.py`, `scripts/make_charts.py`, tests).
-- Next: S2 risk early warning in `src/portfolio_pulse/early_warning.py`.
+- S2 risk early warning: done (`early_warning.py`, `scripts/list_alerts.py`, tests).
+- Next: S3 lessons search (RAG) in `src/portfolio_pulse/lessons_rag.py`.
 
 ## Conventions
 - Python 3.11+, type hints, small pure functions that are easy to test.

@@ -20,7 +20,7 @@ ratio of 1.06; only Boreal is spending below pace. Twelve open risks score 15 or
 The colours do not always match the numbers. Ember is rated Red, but its last six weekly
 reports were Green. Fjord has reported Red for five weeks and is still rated Amber.
 Cirrus closed its last gate as Green, 34 days late and 4% over budget. Catching these
-gaps between narrative and data is the job of S2.
+gaps between narrative and data is the job of S2, below.
 
 | Metric | Definition |
 |---|---|
@@ -33,14 +33,56 @@ gaps between narrative and data is the job of S2.
 All metrics are computed in plain Python ([health.py](src/portfolio_pulse/health.py)) and
 covered by tests on small hand made tables with known answers.
 
+## Risk early warning (S2)
+
+Four deterministic rules flag risks that are getting worse. Every alert names the rule, the
+risk IDs that triggered it and the values behind it, so it can be traced back to the register.
+
+| Rule | Fires when |
+|---|---|
+| Stale | An Open or Mitigating risk has not been reviewed for more than 30 days |
+| Severe and close | An Open or Mitigating risk scores 15 or more and threatens the next open gate |
+| Concentration | One category holds more than 40% of a programme's risk exposure |
+| Silent amber | The latest weekly report is Green while high risks are open |
+
+**What the alerts show.** The rules raise 22 alerts across the portfolio. Ember stands out
+with 7: its latest report is Green while two high risks are open, three severe risks
+threaten its next gate, QG2, and one of them (R-0104) has not been reviewed for 61 days.
+No programme has a concentrated risk profile today; Fjord comes closest, with 39.9% of its
+exposure in Scope risks, just under the threshold.
+
+| programme_id | name | stale | severe_and_close | concentration | silent_amber | total |
+|---|---|---|---|---|---|---|
+| PRG-ATL | Atlas | 2 | 1 | 0 | 0 | 3 |
+| PRG-BOR | Boreal | 1 | 1 | 0 | 0 | 2 |
+| PRG-CIR | Cirrus | 1 | 0 | 0 | 0 | 1 |
+| PRG-DEL | Delta | 4 | 0 | 0 | 0 | 4 |
+| PRG-EMB | Ember | 3 | 3 | 0 | 1 | 7 |
+| PRG-FJO | Fjord | 4 | 1 | 0 | 0 | 5 |
+
+Ember's alerts in full:
+
+| rule | record_ids | detail |
+|---|---|---|
+| stale | R-0092 | R-0092 not reviewed for 66 days |
+| stale | R-0093 | R-0093 not reviewed for 36 days |
+| stale | R-0104 | R-0104 not reviewed for 61 days |
+| severe_and_close | R-0095 | R-0095 scores 15 and threatens QG2, the next gate, in 79 days |
+| severe_and_close | R-0096 | R-0096 scores 15 and threatens QG2, the next gate, in 79 days |
+| severe_and_close | R-0104 | R-0104 scores 15 and threatens QG2, the next gate, in 79 days |
+| silent_amber | R-0095, R-0096 | reported Green on 2026-11-24 with 2 high risks open |
+
+Code: [early_warning.py](src/portfolio_pulse/early_warning.py). Regenerate these tables with
+`python scripts/list_alerts.py`.
+
 ## Roadmap
 
 | Stage | What | Status |
 |---|---|---|
 | S0 | Synthetic PMO dataset (programmes, gates, risks, changes, lessons, status reports) | ✅ Done |
 | S1 | Portfolio health metrics: schedule slip, cost burn ratio, risk exposure, status trend | ✅ Done |
-| S2 | Risk early warning: flag risks whose score or age is drifting | Next |
-| S3 | Lessons learned search (RAG): ask a question, get the relevant past lessons with sources | Planned |
+| S2 | Risk early warning: stale, severe and close, concentration and silent amber alerts | ✅ Done |
+| S3 | Lessons learned search (RAG): ask a question, get the relevant past lessons with sources | Next |
 | S4 | Steering committee brief generated from the data, with every claim traced to a record | Planned |
 | S5 | Simple web interface and evaluation of answer quality | Planned |
 
@@ -54,6 +96,7 @@ python scripts/generate_dataset.py          # writes CSV and JSONL files to data
 python scripts/generate_dataset.py --seed 7 # a different but reproducible portfolio
 pytest                                      # run the tests
 python scripts/make_charts.py               # redraw docs/img/portfolio_health.png
+python scripts/list_alerts.py               # print the early warning alerts
 ```
 
 Python 3.11 or later. The dataset generator needs only the standard library.

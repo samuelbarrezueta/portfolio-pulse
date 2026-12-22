@@ -62,12 +62,16 @@ Code: `src/portfolio_pulse/data.py` (load and validate), `src/portfolio_pulse/he
 | High risks | Count of open risks with `score >= 15` |
 | Status trend | `overall` status of the first and last of the last 4 weekly reports: Worsening, Stable or Improving |
 
-### S2 · Risk early warning (deterministic)
+### S2 · Risk early warning (deterministic, done)
+Code: `src/portfolio_pulse/early_warning.py`; `scripts/list_alerts.py` prints the alerts.
+Each alert carries the rule, the programme, the risk IDs and the values that triggered it.
+"Active" risks are Open or Mitigating.
+
 Flags, each with the rule that triggered it:
-- **Stale:** open risk with `last_review_date` older than 30 days.
-- **Severe and close:** `score >= 15` and `linked_gate` is the next open gate.
-- **Concentration:** one category holds more than 40 % of a programme's exposure.
-- **Silent amber:** status reports green while high risks are open.
+- **Stale:** active risk with `last_review_date` more than 30 days before the reference date.
+- **Severe and close:** active risk with `score >= 15` whose `linked_gate` is the next open gate.
+- **Concentration:** one category holds more than 40 % of a programme's exposure (strictly more).
+- **Silent amber:** the latest status report is Green while high risks (Open, `score >= 15`) are open.
 
 ### S3 · Lessons search (RAG)
 1. Embed the `lesson` field of `lessons.jsonl` (plus `title` and `category`).
@@ -114,7 +118,8 @@ portfolio-pulse/
 │   └── img/                  # charts for the README
 ├── scripts/
 │   ├── generate_dataset.py   # S0
-│   └── make_charts.py        # S1 chart
+│   ├── make_charts.py        # S1 chart
+│   └── list_alerts.py        # S2 alerts as Markdown
 ├── src/portfolio_pulse/
 │   ├── data.py               # load and validate the CSV files
 │   ├── health.py             # S1
