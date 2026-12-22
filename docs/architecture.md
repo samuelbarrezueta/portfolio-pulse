@@ -48,17 +48,19 @@ Green = deterministic analytics. Purple = generative AI.
 - Fixed seed (42) and fixed reference date (2026-12-01): the output is identical on every run.
 - Field definitions: [data_dictionary.md](data_dictionary.md).
 
-### S1 · Portfolio health (deterministic)
+### S1 · Portfolio health (deterministic, done)
 Input: `programmes`, `gates`, `risks`, `status_reports`.
 Output: one table per programme plus portfolio totals, and charts for the README.
+Code: `src/pmo_copilot/data.py` (load and validate), `src/pmo_copilot/health.py` (metrics),
+`scripts/make_charts.py` (writes `docs/img/portfolio_health.png`).
 
 | Metric | Definition |
 |---|---|
 | Schedule slip | `forecast_end - planned_end` in days, and slip of the next open gate |
-| Cost performance | `actual_cost_keur / (budget_keur × elapsed fraction)` |
+| Cost burn ratio | `actual_cost_keur / (budget_keur × elapsed fraction)`, elapsed fraction of the baseline capped at 1. Above 1 = overspending. A proxy, not PMI CPI (no earned value in the data). Portfolio ratio is weighted by money |
 | Risk exposure | Sum of `score` over open and mitigating risks |
 | High risks | Count of open risks with `score >= 15` |
-| Status trend | Change of `overall` status over the last 4 weekly reports |
+| Status trend | `overall` status of the first and last of the last 4 weekly reports: Worsening, Stable or Improving |
 
 ### S2 · Risk early warning (deterministic)
 Flags, each with the rule that triggered it:
@@ -108,9 +110,11 @@ pmo-copilot/
 ├── data/raw/                 # S0 output (committed, small, synthetic)
 ├── docs/
 │   ├── architecture.md       # this file
-│   └── data_dictionary.md
+│   ├── data_dictionary.md
+│   └── img/                  # charts for the README
 ├── scripts/
-│   └── generate_dataset.py   # S0
+│   ├── generate_dataset.py   # S0
+│   └── make_charts.py        # S1 chart
 ├── src/pmo_copilot/
 │   ├── data.py               # load and validate the CSV files
 │   ├── health.py             # S1

@@ -1,0 +1,7 @@
+# Pinned for reproducible metrics and charts. Install with: pip install -r requirements.txt
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+pytest==9.2.0
+# The project itself, so `import pmo_copilot` works from scripts and the app
+-e .

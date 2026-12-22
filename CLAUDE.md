@@ -25,15 +25,17 @@ and task checklists: tick tasks there as you finish them.
 
 ## Commands
 ```bash
+pip install -r requirements.txt         # into .venv; installs the package in editable mode
 python scripts/generate_dataset.py      # regenerate data/raw/
 pytest                                  # run tests (from S1 onwards)
+python scripts/make_charts.py           # redraw the README chart
 streamlit run app/streamlit_app.py      # run the app (S5)
 ```
 
 ## Current status
 - S0 synthetic dataset: done.
-- Next: S1 portfolio health in `src/pmo_copilot/health.py`, with tests and a chart
-  saved to `docs/img/` for the README.
+- S1 portfolio health: done (`data.py`, `health.py`, `scripts/make_charts.py`, tests).
+- Next: S2 risk early warning in `src/pmo_copilot/early_warning.py`.
 
 ## Conventions
 - Python 3.11+, type hints, small pure functions that are easy to test.

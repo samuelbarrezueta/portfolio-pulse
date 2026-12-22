@@ -11,7 +11,7 @@ Effort assumes about 4 to 6 hours a week alongside a full time job and a job sea
 | # | Milestone | Target | Done when |
 |---|---|---|---|
 | M0 | S0 synthetic dataset | 22 Dec 2026 | ✅ Done |
-| M1 | S1 portfolio health | 4 Jan 2027 | Metrics, tests and a portfolio chart in the README |
+| M1 | S1 portfolio health | 4 Jan 2027 | ✅ Done |
 | M2 | S2 risk early warning | 11 Jan 2027 | Four alert rules, tests, alerts listed per programme |
 | M3 | S3 lessons search (RAG) | 25 Jan 2027 | Answers cite lesson IDs; retrieval hit rate measured |
 | M4 | S4 steering brief | 8 Feb 2027 | Brief generated with every sentence cited and validated |
@@ -28,12 +28,12 @@ the CV and LinkedIn after M3; publish the LinkedIn post at M5.
 - [ ] A monthly spend limit set in the Anthropic Console (the project should cost a few dollars at most)
 
 ## M1 · S1 portfolio health
-- [ ] `src/pmo_copilot/data.py`: load the six files, parse dates, check required columns
-- [ ] `src/pmo_copilot/health.py`: schedule slip, cost performance, risk exposure, high risks, status trend
-- [ ] `tests/test_health.py`: tests on small hand made tables with known answers
-- [ ] `scripts/make_charts.py`: one portfolio chart saved to `docs/img/portfolio_health.png`
-- [ ] README: add the chart and a short "what the data shows" paragraph
-- [ ] `requirements.txt` with pinned versions
+- [x] `src/pmo_copilot/data.py`: load the six files, parse dates, check required columns
+- [x] `src/pmo_copilot/health.py`: schedule slip, cost performance, risk exposure, high risks, status trend
+- [x] `tests/test_health.py`: tests on small hand made tables with known answers
+- [x] `scripts/make_charts.py`: one portfolio chart saved to `docs/img/portfolio_health.png`
+- [x] README: add the chart and a short "what the data shows" paragraph
+- [x] `requirements.txt` with pinned versions
 
 ## M2 · S2 risk early warning
 - [ ] `src/pmo_copilot/early_warning.py`: stale, severe and close, concentration, silent amber

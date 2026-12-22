@@ -9,13 +9,37 @@ should go to the steering committee.
 > programmes, the people and every number are invented by `scripts/generate_dataset.py`.
 > No real company data is used.
 
+## Portfolio health (S1)
+
+![Portfolio health: schedule slip against cost burn ratio, bubble area is risk exposure](docs/img/portfolio_health.png)
+
+**What the data shows.** As of 1 December 2026, all six programmes are forecast to finish
+late, by 34 to 106 days. Fjord, the SoC platform refresh, is furthest behind at 106 days.
+The portfolio has spent 7,780 kEUR against a time-phased budget of 7,360 kEUR, a cost burn
+ratio of 1.06; only Boreal is spending below pace. Twelve open risks score 15 or more.
+The colours do not always match the numbers. Ember is rated Red, but its last six weekly
+reports were Green. Fjord has reported Red for five weeks and is still rated Amber.
+Cirrus closed its last gate as Green, 34 days late and 4% over budget. Catching these
+gaps between narrative and data is the job of S2.
+
+| Metric | Definition |
+|---|---|
+| Schedule slip | Forecast end minus baseline end, in days; also the slip of the next open gate |
+| Cost burn ratio | Actual cost / (budget × share of baseline duration elapsed). Above 1.0 = spending faster than plan. A proxy, not earned value CPI |
+| Risk exposure | Sum of probability × impact over Open and Mitigating risks |
+| High risks | Open risks with a score of 15 or more |
+| Status trend | Overall status at the start and end of the last four weekly reports |
+
+All metrics are computed in plain Python ([health.py](src/pmo_copilot/health.py)) and
+covered by tests on small hand made tables with known answers.
+
 ## Roadmap
 
 | Stage | What | Status |
 |---|---|---|
 | S0 | Synthetic PMO dataset (programmes, gates, risks, changes, lessons, status reports) | ✅ Done |
-| S1 | Portfolio health metrics: schedule slip, cost variance, risk exposure trend | Next |
-| S2 | Risk early warning: flag risks whose score or age is drifting | Planned |
+| S1 | Portfolio health metrics: schedule slip, cost burn ratio, risk exposure, status trend | ✅ Done |
+| S2 | Risk early warning: flag risks whose score or age is drifting | Next |
 | S3 | Lessons learned search (RAG): ask a question, get the relevant past lessons with sources | Planned |
 | S4 | Steering committee brief generated from the data, with every claim traced to a record | Planned |
 | S5 | Simple web interface and evaluation of answer quality | Planned |
@@ -23,11 +47,16 @@ should go to the steering committee.
 ## Quick start
 
 ```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
 python scripts/generate_dataset.py          # writes CSV and JSONL files to data/raw/
 python scripts/generate_dataset.py --seed 7 # a different but reproducible portfolio
+pytest                                      # run the tests
+python scripts/make_charts.py               # redraw docs/img/portfolio_health.png
 ```
 
-Only the Python standard library is needed for S0.
+Python 3.11 or later. The dataset generator needs only the standard library.
 
 ## The dataset
 
