@@ -5,7 +5,8 @@ Instructions for Claude Code working in this repository.
 ## What this project is
 PMO Copilot is a portfolio project: an AI assistant for project and portfolio
 governance in hardware product development. Read `docs/architecture.md` before making
-changes; it is the source of truth for the design and the stage plan (S0 to S5).
+changes; it is the source of truth for the design. `docs/plan.md` holds the milestones
+and task checklists: tick tasks there as you finish them.
 
 ## Hard rules
 1. **Synthetic data only.** Never add real company data, names, documents or code.
