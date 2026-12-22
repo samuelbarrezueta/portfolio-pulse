@@ -159,6 +159,7 @@ def fill(text: str, rng: random.Random, gate: str) -> str:
 
 def generate(seed: int, today: date) -> dict[str, list[dict]]:
     rng = random.Random(seed)
+    review_rng = random.Random(f"reviews-{seed}")  # separate stream for risk review dates
     programmes, gates, risks, changes, lessons, reports = [], [], [], [], [], []
     risk_n = change_n = lesson_n = 0
 
@@ -212,13 +213,24 @@ def generate(seed: int, today: date) -> dict[str, list[dict]]:
             impact = min(5, max(1, round(rng.gauss(2.5 + roughness * 1.5, 1))))
             raised = start + timedelta(days=rng.randint(0, max(1, (today - start).days)))
             closed = rng.random() < 0.35
+            # Draw in the original order so the main random stream is unchanged.
+            title_text, mitigation_text = fill(title, rng, gate), fill(mitigation, rng, gate)
+            owner = rng.choice(ROLES[1:])
+            closed_after = rng.randint(0, 60)
+            risk_status = "Closed" if closed else rng.choice(["Open", "Open", "Mitigating"])
+            if risk_status == "Closed":
+                last_review = min(raised + timedelta(days=closed_after), today)
+            else:
+                # Active risks: rougher programmes review less often (mean gap 10 to 21 days)
+                gap = int(review_rng.expovariate(1 / (5 + roughness * 25)))
+                last_review = max(raised, today - timedelta(days=gap))
             risks.append({
                 "risk_id": f"R-{risk_n:04d}", "programme_id": pid, "category": cat,
-                "title": fill(title, rng, gate), "mitigation": fill(mitigation, rng, gate),
+                "title": title_text, "mitigation": mitigation_text,
                 "probability": prob, "impact": impact, "score": prob * impact,
-                "owner_role": rng.choice(ROLES[1:]), "raised_date": raised.isoformat(),
-                "last_review_date": (raised + timedelta(days=rng.randint(0, 60))).isoformat(),
-                "status": "Closed" if closed else rng.choice(["Open", "Open", "Mitigating"]),
+                "owner_role": owner, "raised_date": raised.isoformat(),
+                "last_review_date": last_review.isoformat(),
+                "status": risk_status,
                 "linked_gate": gate,
             })
 

@@ -1,142 +1,142 @@
 risk_id,programme_id,category,title,mitigation,probability,impact,score,owner_role,raised_date,last_review_date,status,linked_gate
-R-0001,PRG-ATL,Industrialisation,Manufacturing partner not ready for the pilot run before QG5,Joint readiness review four weeks before the pilot,4,2,8,Firmware Lead,2026-01-30,2026-02-04,Open,QG5
-R-0002,PRG-ATL,Supply chain,Single source for SoC exposes the programme to allocation,Run second source qualification in parallel,4,2,8,Mechanical Lead,2026-09-18,2026-11-02,Open,QG3
-R-0003,PRG-ATL,Supply chain,Price increase on SoC could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,4,8,Mechanical Lead,2026-11-21,2027-01-02,Closed,QG2
+R-0001,PRG-ATL,Industrialisation,Manufacturing partner not ready for the pilot run before QG5,Joint readiness review four weeks before the pilot,4,2,8,Firmware Lead,2026-01-30,2026-11-12,Open,QG5
+R-0002,PRG-ATL,Supply chain,Single source for SoC exposes the programme to allocation,Run second source qualification in parallel,4,2,8,Mechanical Lead,2026-09-18,2026-10-28,Open,QG3
+R-0003,PRG-ATL,Supply chain,Price increase on SoC could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,4,8,Mechanical Lead,2026-11-21,2026-12-01,Closed,QG2
 R-0004,PRG-ATL,Certification,ATEX test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,1,3,3,Quality Lead,2026-01-13,2026-02-07,Closed,QG5
 R-0005,PRG-ATL,Certification,IP67 test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,4,8,Product Manager,2026-09-12,2026-10-16,Closed,QG2
-R-0006,PRG-ATL,Certification,Change in UL requirements may need extra testing,Monitor the standard update and add a buffer to the plan,2,3,6,Firmware Lead,2025-11-19,2025-12-13,Open,QG5
-R-0007,PRG-ATL,Industrialisation,Test fixture for SoC may not be ready for the pilot,Start fixture design from frozen interface drawings,4,3,12,Software Lead,2025-09-15,2025-10-14,Open,QG5
-R-0008,PRG-ATL,Scope,Unclear acceptance criteria for cloud onboarding,Workshop with Product Management to freeze criteria,4,3,12,Product Manager,2025-11-03,2025-12-22,Mitigating,QG5
-R-0009,PRG-ATL,Supply chain,Price increase on lens module could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,3,6,Certification Engineer,2026-03-14,2026-05-05,Open,QG3
+R-0006,PRG-ATL,Certification,Change in UL requirements may need extra testing,Monitor the standard update and add a buffer to the plan,2,3,6,Firmware Lead,2025-11-19,2026-11-04,Open,QG5
+R-0007,PRG-ATL,Industrialisation,Test fixture for SoC may not be ready for the pilot,Start fixture design from frozen interface drawings,4,3,12,Software Lead,2025-09-15,2026-11-25,Open,QG5
+R-0008,PRG-ATL,Scope,Unclear acceptance criteria for cloud onboarding,Workshop with Product Management to freeze criteria,4,3,12,Product Manager,2025-11-03,2026-11-30,Mitigating,QG5
+R-0009,PRG-ATL,Supply chain,Price increase on lens module could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,3,6,Certification Engineer,2026-03-14,2026-11-30,Open,QG3
 R-0010,PRG-ATL,Industrialisation,Manufacturing partner not ready for the pilot run before QG2,Joint readiness review four weeks before the pilot,3,2,6,Quality Lead,2025-12-03,2025-12-31,Closed,QG2
-R-0011,PRG-ATL,Industrialisation,Test fixture for IR illuminator may not be ready for the pilot,Start fixture design from frozen interface drawings,1,3,3,Firmware Lead,2025-09-20,2025-11-16,Open,QG1
-R-0012,PRG-ATL,Certification,IK10 test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,3,3,9,Firmware Lead,2025-12-28,2026-02-08,Open,QG5
-R-0013,PRG-ATL,Certification,Change in UL requirements may need extra testing,Monitor the standard update and add a buffer to the plan,5,2,10,Mechanical Lead,2026-08-20,2026-09-23,Open,QG4
-R-0014,PRG-ATL,Technical,EMC margin on the pan tilt motor interface is unknown,Run a pre compliance EMC scan on the first prototypes,3,3,9,Software Lead,2025-10-18,2025-11-13,Open,QG2
-R-0015,PRG-ATL,Resources,Key Industrialisation Lead is shared with another programme,Agree priority rules with the resource owner,4,4,16,Mechanical Lead,2025-09-11,2025-09-29,Open,QG4
-R-0016,PRG-ATL,Supply chain,Price increase on pan tilt motor could push BOM cost above target,Negotiate volume agreement and review design to cost options,3,4,12,Firmware Lead,2025-10-05,2025-11-17,Open,QG5
+R-0011,PRG-ATL,Industrialisation,Test fixture for IR illuminator may not be ready for the pilot,Start fixture design from frozen interface drawings,1,3,3,Firmware Lead,2025-09-20,2026-11-28,Open,QG1
+R-0012,PRG-ATL,Certification,IK10 test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,3,3,9,Firmware Lead,2025-12-28,2026-12-01,Open,QG5
+R-0013,PRG-ATL,Certification,Change in UL requirements may need extra testing,Monitor the standard update and add a buffer to the plan,5,2,10,Mechanical Lead,2026-08-20,2026-11-08,Open,QG4
+R-0014,PRG-ATL,Technical,EMC margin on the pan tilt motor interface is unknown,Run a pre compliance EMC scan on the first prototypes,3,3,9,Software Lead,2025-10-18,2026-11-30,Open,QG2
+R-0015,PRG-ATL,Resources,Key Industrialisation Lead is shared with another programme,Agree priority rules with the resource owner,4,4,16,Mechanical Lead,2025-09-11,2026-10-19,Open,QG4
+R-0016,PRG-ATL,Supply chain,Price increase on pan tilt motor could push BOM cost above target,Negotiate volume agreement and review design to cost options,3,4,12,Firmware Lead,2025-10-05,2026-12-01,Open,QG5
 R-0017,PRG-ATL,Resources,Key Product Manager is shared with another programme,Agree priority rules with the resource owner,3,3,9,Industrialisation Lead,2026-07-24,2026-08-18,Closed,QG5
 R-0018,PRG-ATL,Technical,Image quality tuning may need an extra iteration,Reserve a tuning sprint before QG4,4,3,12,Software Lead,2025-10-17,2025-12-15,Closed,QG4
-R-0019,PRG-ATL,Certification,IK10 test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,5,3,15,Industrialisation Lead,2026-11-10,2026-11-17,Open,QG2
+R-0019,PRG-ATL,Certification,IK10 test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,5,3,15,Industrialisation Lead,2026-11-10,2026-11-10,Open,QG2
 R-0020,PRG-ATL,Scope,Late customer request for dual network ports may change the scope,Route through change control with impact analysis,4,3,12,Hardware Lead,2026-03-04,2026-03-04,Closed,QG3
-R-0021,PRG-ATL,Certification,UL test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,4,4,16,Product Manager,2026-09-06,2026-09-15,Open,QG3
-R-0022,PRG-ATL,Technical,Thermal performance of housing not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,2,8,Software Lead,2026-11-24,2027-01-22,Closed,QG3
-R-0023,PRG-ATL,Technical,Driver maturity for the heater from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,5,3,15,Hardware Lead,2026-09-22,2026-11-15,Open,QG2
-R-0024,PRG-ATL,Technical,Driver maturity for the image sensor from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,3,2,6,Quality Lead,2026-11-30,2027-01-10,Closed,QG4
+R-0021,PRG-ATL,Certification,UL test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,4,4,16,Product Manager,2026-09-06,2026-12-01,Open,QG3
+R-0022,PRG-ATL,Technical,Thermal performance of housing not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,2,8,Software Lead,2026-11-24,2026-12-01,Closed,QG3
+R-0023,PRG-ATL,Technical,Driver maturity for the heater from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,5,3,15,Hardware Lead,2026-09-22,2026-11-17,Open,QG2
+R-0024,PRG-ATL,Technical,Driver maturity for the image sensor from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,3,2,6,Quality Lead,2026-11-30,2026-12-01,Closed,QG4
 R-0025,PRG-ATL,Industrialisation,Test fixture for lens module may not be ready for the pilot,Start fixture design from frozen interface drawings,5,3,15,Product Manager,2026-01-21,2026-01-28,Closed,QG5
-R-0026,PRG-ATL,Resources,Key Mechanical Lead is shared with another programme,Agree priority rules with the resource owner,3,4,12,Quality Lead,2026-06-03,2026-07-15,Open,QG3
-R-0027,PRG-BOR,Technical,Thermal performance of IR illuminator not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,3,3,9,Industrialisation Lead,2026-07-22,2026-07-28,Mitigating,QG5
-R-0028,PRG-BOR,Supply chain,Single source for IR illuminator exposes the programme to allocation,Run second source qualification in parallel,2,1,2,Hardware Lead,2026-10-02,2026-10-24,Mitigating,QG5
-R-0029,PRG-BOR,Resources,Loss of knowledge if the Quality Lead leaves,Pair work and document critical decisions,2,3,6,Software Lead,2026-10-08,2026-11-23,Mitigating,QG1
-R-0030,PRG-BOR,Scope,Unclear acceptance criteria for a new streaming profile,Workshop with Product Management to freeze criteria,3,2,6,Certification Engineer,2026-10-24,2026-11-29,Mitigating,QG5
-R-0031,PRG-BOR,Scope,Unclear acceptance criteria for dual network ports,Workshop with Product Management to freeze criteria,5,3,15,Hardware Lead,2026-08-08,2026-09-10,Open,QG3
-R-0032,PRG-BOR,Supply chain,Long lead time on memory may delay QG4,Place early buy order and qualify a second source,1,3,3,Mechanical Lead,2026-10-22,2026-11-10,Mitigating,QG4
-R-0033,PRG-BOR,Industrialisation,Test fixture for memory may not be ready for the pilot,Start fixture design from frozen interface drawings,2,3,6,Firmware Lead,2026-11-10,2026-12-27,Closed,QG4
-R-0034,PRG-BOR,Industrialisation,Yield on the first pilot run may be below target,Define a yield learning plan with the manufacturing partner,3,5,15,Software Lead,2026-09-01,2026-09-20,Open,QG2
-R-0035,PRG-BOR,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,3,3,9,Certification Engineer,2026-09-05,2026-10-03,Open,QG3
-R-0036,PRG-BOR,Technical,Thermal performance of SoC not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,3,12,Mechanical Lead,2026-07-09,2026-07-16,Mitigating,QG3
-R-0037,PRG-BOR,Resources,Key Hardware Lead is shared with another programme,Agree priority rules with the resource owner,1,5,5,Firmware Lead,2026-09-07,2026-09-17,Open,QG5
-R-0038,PRG-BOR,Technical,Thermal performance of image sensor not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,3,12,Mechanical Lead,2026-11-22,2027-01-20,Open,QG2
-R-0039,PRG-BOR,Scope,Late customer request for a new streaming profile may change the scope,Route through change control with impact analysis,3,3,9,Firmware Lead,2026-07-31,2026-08-29,Mitigating,QG4
-R-0040,PRG-BOR,Certification,Change in FCC requirements may need extra testing,Monitor the standard update and add a buffer to the plan,2,3,6,Hardware Lead,2026-07-13,2026-08-30,Mitigating,QG3
+R-0026,PRG-ATL,Resources,Key Mechanical Lead is shared with another programme,Agree priority rules with the resource owner,3,4,12,Quality Lead,2026-06-03,2026-11-28,Open,QG3
+R-0027,PRG-BOR,Technical,Thermal performance of IR illuminator not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,3,3,9,Industrialisation Lead,2026-07-22,2026-11-05,Mitigating,QG5
+R-0028,PRG-BOR,Supply chain,Single source for IR illuminator exposes the programme to allocation,Run second source qualification in parallel,2,1,2,Hardware Lead,2026-10-02,2026-11-27,Mitigating,QG5
+R-0029,PRG-BOR,Resources,Loss of knowledge if the Quality Lead leaves,Pair work and document critical decisions,2,3,6,Software Lead,2026-10-08,2026-11-26,Mitigating,QG1
+R-0030,PRG-BOR,Scope,Unclear acceptance criteria for a new streaming profile,Workshop with Product Management to freeze criteria,3,2,6,Certification Engineer,2026-10-24,2026-11-30,Mitigating,QG5
+R-0031,PRG-BOR,Scope,Unclear acceptance criteria for dual network ports,Workshop with Product Management to freeze criteria,5,3,15,Hardware Lead,2026-08-08,2026-11-27,Open,QG3
+R-0032,PRG-BOR,Supply chain,Long lead time on memory may delay QG4,Place early buy order and qualify a second source,1,3,3,Mechanical Lead,2026-10-22,2026-11-28,Mitigating,QG4
+R-0033,PRG-BOR,Industrialisation,Test fixture for memory may not be ready for the pilot,Start fixture design from frozen interface drawings,2,3,6,Firmware Lead,2026-11-10,2026-12-01,Closed,QG4
+R-0034,PRG-BOR,Industrialisation,Yield on the first pilot run may be below target,Define a yield learning plan with the manufacturing partner,3,5,15,Software Lead,2026-09-01,2026-10-08,Open,QG2
+R-0035,PRG-BOR,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,3,3,9,Certification Engineer,2026-09-05,2026-11-25,Open,QG3
+R-0036,PRG-BOR,Technical,Thermal performance of SoC not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,3,12,Mechanical Lead,2026-07-09,2026-11-13,Mitigating,QG3
+R-0037,PRG-BOR,Resources,Key Hardware Lead is shared with another programme,Agree priority rules with the resource owner,1,5,5,Firmware Lead,2026-09-07,2026-11-21,Open,QG5
+R-0038,PRG-BOR,Technical,Thermal performance of image sensor not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,3,12,Mechanical Lead,2026-11-22,2026-11-30,Open,QG2
+R-0039,PRG-BOR,Scope,Late customer request for a new streaming profile may change the scope,Route through change control with impact analysis,3,3,9,Firmware Lead,2026-07-31,2026-11-29,Mitigating,QG4
+R-0040,PRG-BOR,Certification,Change in FCC requirements may need extra testing,Monitor the standard update and add a buffer to the plan,2,3,6,Hardware Lead,2026-07-13,2026-11-29,Mitigating,QG3
 R-0041,PRG-BOR,Certification,IP67 test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,1,3,3,Quality Lead,2026-09-02,2026-10-14,Closed,QG2
-R-0042,PRG-BOR,Supply chain,Long lead time on pan tilt motor may delay QG3,Place early buy order and qualify a second source,2,4,8,Purchasing Lead,2026-10-03,2026-11-27,Mitigating,QG3
-R-0043,PRG-BOR,Supply chain,Price increase on memory could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,3,6,Industrialisation Lead,2026-11-02,2026-11-30,Mitigating,QG5
-R-0044,PRG-BOR,Resources,Key Hardware Lead is shared with another programme,Agree priority rules with the resource owner,4,3,12,Certification Engineer,2026-08-23,2026-10-22,Open,QG1
-R-0045,PRG-BOR,Scope,Late customer request for a new mounting option may change the scope,Route through change control with impact analysis,3,3,9,Product Manager,2026-08-31,2026-10-17,Open,QG4
-R-0046,PRG-BOR,Supply chain,Single source for lens module exposes the programme to allocation,Run second source qualification in parallel,2,5,10,Certification Engineer,2026-08-30,2026-10-03,Open,QG4
-R-0047,PRG-BOR,Certification,Change in IK10 requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,2,6,Certification Engineer,2026-09-13,2026-10-28,Open,QG5
-R-0048,PRG-CIR,Technical,Thermal performance of image sensor not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,2,3,6,Product Manager,2026-07-26,2026-08-08,Mitigating,QG4
+R-0042,PRG-BOR,Supply chain,Long lead time on pan tilt motor may delay QG3,Place early buy order and qualify a second source,2,4,8,Purchasing Lead,2026-10-03,2026-11-11,Mitigating,QG3
+R-0043,PRG-BOR,Supply chain,Price increase on memory could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,3,6,Industrialisation Lead,2026-11-02,2026-11-22,Mitigating,QG5
+R-0044,PRG-BOR,Resources,Key Hardware Lead is shared with another programme,Agree priority rules with the resource owner,4,3,12,Certification Engineer,2026-08-23,2026-11-08,Open,QG1
+R-0045,PRG-BOR,Scope,Late customer request for a new mounting option may change the scope,Route through change control with impact analysis,3,3,9,Product Manager,2026-08-31,2026-11-21,Open,QG4
+R-0046,PRG-BOR,Supply chain,Single source for lens module exposes the programme to allocation,Run second source qualification in parallel,2,5,10,Certification Engineer,2026-08-30,2026-11-20,Open,QG4
+R-0047,PRG-BOR,Certification,Change in IK10 requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,2,6,Certification Engineer,2026-09-13,2026-11-25,Open,QG5
+R-0048,PRG-CIR,Technical,Thermal performance of image sensor not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,2,3,6,Product Manager,2026-07-26,2026-11-30,Mitigating,QG4
 R-0049,PRG-CIR,Technical,Driver maturity for the PoE controller from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,3,3,9,Hardware Lead,2026-07-04,2026-07-26,Closed,QG3
-R-0050,PRG-CIR,Technical,Image quality tuning may need an extra iteration,Reserve a tuning sprint before QG1,1,3,3,Firmware Lead,2026-09-16,2026-10-14,Mitigating,QG1
+R-0050,PRG-CIR,Technical,Image quality tuning may need an extra iteration,Reserve a tuning sprint before QG1,1,3,3,Firmware Lead,2026-09-16,2026-11-25,Mitigating,QG1
 R-0051,PRG-CIR,Technical,Thermal performance of memory not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,3,2,6,Firmware Lead,2025-09-17,2025-10-07,Closed,QG5
-R-0052,PRG-CIR,Industrialisation,Manufacturing partner not ready for the pilot run before QG1,Joint readiness review four weeks before the pilot,4,4,16,Firmware Lead,2026-06-28,2026-08-21,Mitigating,QG1
-R-0053,PRG-CIR,Scope,Late customer request for dual network ports may change the scope,Route through change control with impact analysis,3,2,6,Software Lead,2026-02-22,2026-04-06,Open,QG4
-R-0054,PRG-CIR,Supply chain,Long lead time on PoE controller may delay QG1,Place early buy order and qualify a second source,3,3,9,Firmware Lead,2026-09-15,2026-10-11,Open,QG1
+R-0052,PRG-CIR,Industrialisation,Manufacturing partner not ready for the pilot run before QG1,Joint readiness review four weeks before the pilot,4,4,16,Firmware Lead,2026-06-28,2026-11-29,Mitigating,QG1
+R-0053,PRG-CIR,Scope,Late customer request for dual network ports may change the scope,Route through change control with impact analysis,3,2,6,Software Lead,2026-02-22,2026-11-24,Open,QG4
+R-0054,PRG-CIR,Supply chain,Long lead time on PoE controller may delay QG1,Place early buy order and qualify a second source,3,3,9,Firmware Lead,2026-09-15,2026-11-30,Open,QG1
 R-0055,PRG-CIR,Scope,Unclear acceptance criteria for audio support,Workshop with Product Management to freeze criteria,3,4,12,Product Manager,2026-03-01,2026-03-24,Closed,QG1
-R-0056,PRG-CIR,Supply chain,Single source for main board exposes the programme to allocation,Run second source qualification in parallel,2,3,6,Software Lead,2026-06-16,2026-07-03,Mitigating,QG5
-R-0057,PRG-CIR,Certification,Change in CE requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,5,15,Certification Engineer,2026-06-18,2026-07-09,Open,QG3
-R-0058,PRG-CIR,Certification,Change in CE requirements may need extra testing,Monitor the standard update and add a buffer to the plan,2,3,6,Purchasing Lead,2025-10-15,2025-11-15,Mitigating,QG3
-R-0059,PRG-CIR,Resources,Loss of knowledge if the Certification Engineer leaves,Pair work and document critical decisions,1,3,3,Hardware Lead,2026-02-25,2026-02-25,Open,QG3
+R-0056,PRG-CIR,Supply chain,Single source for main board exposes the programme to allocation,Run second source qualification in parallel,2,3,6,Software Lead,2026-06-16,2026-11-14,Mitigating,QG5
+R-0057,PRG-CIR,Certification,Change in CE requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,5,15,Certification Engineer,2026-06-18,2026-11-29,Open,QG3
+R-0058,PRG-CIR,Certification,Change in CE requirements may need extra testing,Monitor the standard update and add a buffer to the plan,2,3,6,Purchasing Lead,2025-10-15,2026-11-24,Mitigating,QG3
+R-0059,PRG-CIR,Resources,Loss of knowledge if the Certification Engineer leaves,Pair work and document critical decisions,1,3,3,Hardware Lead,2026-02-25,2026-11-08,Open,QG3
 R-0060,PRG-CIR,Certification,CE test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,4,3,12,Product Manager,2025-11-02,2025-12-25,Closed,QG2
 R-0061,PRG-CIR,Scope,Unclear acceptance criteria for cloud onboarding,Workshop with Product Management to freeze criteria,2,1,2,Firmware Lead,2026-04-13,2026-05-08,Closed,QG1
-R-0062,PRG-CIR,Supply chain,Single source for housing exposes the programme to allocation,Run second source qualification in parallel,3,3,9,Firmware Lead,2026-11-01,2026-11-26,Open,QG2
-R-0063,PRG-CIR,Scope,Unclear acceptance criteria for dual network ports,Workshop with Product Management to freeze criteria,1,2,2,Firmware Lead,2026-05-21,2026-05-30,Open,QG2
+R-0062,PRG-CIR,Supply chain,Single source for housing exposes the programme to allocation,Run second source qualification in parallel,3,3,9,Firmware Lead,2026-11-01,2026-11-23,Open,QG2
+R-0063,PRG-CIR,Scope,Unclear acceptance criteria for dual network ports,Workshop with Product Management to freeze criteria,1,2,2,Firmware Lead,2026-05-21,2026-10-29,Open,QG2
 R-0064,PRG-CIR,Technical,Driver maturity for the memory from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,3,4,12,Quality Lead,2025-10-10,2025-10-19,Closed,QG5
-R-0065,PRG-CIR,Resources,Key Firmware Lead is shared with another programme,Agree priority rules with the resource owner,4,2,8,Quality Lead,2026-01-20,2026-03-14,Open,QG4
-R-0066,PRG-DEL,Supply chain,Long lead time on PoE controller may delay QG4,Place early buy order and qualify a second source,3,3,9,Purchasing Lead,2026-09-27,2026-10-08,Mitigating,QG4
-R-0067,PRG-DEL,Scope,Late customer request for a new mounting option may change the scope,Route through change control with impact analysis,3,3,9,Industrialisation Lead,2026-09-30,2026-11-16,Open,QG5
-R-0068,PRG-DEL,Certification,CE test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,3,5,15,Certification Engineer,2026-06-14,2026-07-28,Open,QG3
+R-0065,PRG-CIR,Resources,Key Firmware Lead is shared with another programme,Agree priority rules with the resource owner,4,2,8,Quality Lead,2026-01-20,2026-11-29,Open,QG4
+R-0066,PRG-DEL,Supply chain,Long lead time on PoE controller may delay QG4,Place early buy order and qualify a second source,3,3,9,Purchasing Lead,2026-09-27,2026-11-29,Mitigating,QG4
+R-0067,PRG-DEL,Scope,Late customer request for a new mounting option may change the scope,Route through change control with impact analysis,3,3,9,Industrialisation Lead,2026-09-30,2026-10-24,Open,QG5
+R-0068,PRG-DEL,Certification,CE test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,3,5,15,Certification Engineer,2026-06-14,2026-11-11,Open,QG3
 R-0069,PRG-DEL,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,4,4,16,Product Manager,2026-09-13,2026-10-13,Closed,QG2
-R-0070,PRG-DEL,Certification,ATEX test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,5,10,Quality Lead,2026-05-31,2026-06-11,Open,QG2
-R-0071,PRG-DEL,Scope,Unclear acceptance criteria for cloud onboarding,Workshop with Product Management to freeze criteria,4,3,12,Quality Lead,2026-06-09,2026-07-21,Open,QG3
-R-0072,PRG-DEL,Certification,Change in FCC requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,3,9,Purchasing Lead,2026-09-09,2026-10-02,Mitigating,QG5
+R-0070,PRG-DEL,Certification,ATEX test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,5,10,Quality Lead,2026-05-31,2026-11-25,Open,QG2
+R-0071,PRG-DEL,Scope,Unclear acceptance criteria for cloud onboarding,Workshop with Product Management to freeze criteria,4,3,12,Quality Lead,2026-06-09,2026-11-09,Open,QG3
+R-0072,PRG-DEL,Certification,Change in FCC requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,3,9,Purchasing Lead,2026-09-09,2026-10-24,Mitigating,QG5
 R-0073,PRG-DEL,Scope,Late customer request for dual network ports may change the scope,Route through change control with impact analysis,4,4,16,Software Lead,2026-09-08,2026-10-21,Closed,QG1
-R-0074,PRG-DEL,Resources,Loss of knowledge if the Industrialisation Lead leaves,Pair work and document critical decisions,3,3,9,Product Manager,2026-06-23,2026-07-17,Mitigating,QG3
+R-0074,PRG-DEL,Resources,Loss of knowledge if the Industrialisation Lead leaves,Pair work and document critical decisions,3,3,9,Product Manager,2026-06-23,2026-11-29,Mitigating,QG3
 R-0075,PRG-DEL,Supply chain,Single source for memory exposes the programme to allocation,Run second source qualification in parallel,3,3,9,Certification Engineer,2026-10-22,2026-10-27,Closed,QG3
-R-0076,PRG-DEL,Scope,Unclear acceptance criteria for dual network ports,Workshop with Product Management to freeze criteria,3,2,6,Software Lead,2026-08-01,2026-08-16,Open,QG3
+R-0076,PRG-DEL,Scope,Unclear acceptance criteria for dual network ports,Workshop with Product Management to freeze criteria,3,2,6,Software Lead,2026-08-01,2026-11-25,Open,QG3
 R-0077,PRG-DEL,Supply chain,Single source for SoC exposes the programme to allocation,Run second source qualification in parallel,2,3,6,Firmware Lead,2026-10-07,2026-10-15,Closed,QG5
-R-0078,PRG-DEL,Certification,FCC test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,3,6,Product Manager,2026-06-20,2026-06-29,Open,QG4
-R-0079,PRG-DEL,Technical,Driver maturity for the SoC from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,4,3,12,Industrialisation Lead,2026-09-28,2026-11-06,Mitigating,QG3
-R-0080,PRG-DEL,Supply chain,Price increase on main board could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,2,4,Mechanical Lead,2026-07-01,2026-08-19,Mitigating,QG2
-R-0081,PRG-DEL,Resources,Key Purchasing Lead is shared with another programme,Agree priority rules with the resource owner,4,2,8,Certification Engineer,2026-10-30,2026-11-25,Open,QG4
-R-0082,PRG-DEL,Resources,Key Software Lead is shared with another programme,Agree priority rules with the resource owner,2,3,6,Mechanical Lead,2026-11-18,2026-12-17,Closed,QG3
-R-0083,PRG-DEL,Supply chain,Single source for main board exposes the programme to allocation,Run second source qualification in parallel,3,4,12,Software Lead,2026-08-01,2026-09-01,Mitigating,QG4
-R-0084,PRG-DEL,Resources,Loss of knowledge if the Quality Lead leaves,Pair work and document critical decisions,2,3,6,Certification Engineer,2026-08-27,2026-09-14,Mitigating,QG3
-R-0085,PRG-DEL,Supply chain,Long lead time on housing may delay QG4,Place early buy order and qualify a second source,3,4,12,Product Manager,2026-08-20,2026-09-07,Open,QG4
-R-0086,PRG-DEL,Resources,Loss of knowledge if the Purchasing Lead leaves,Pair work and document critical decisions,2,5,10,Mechanical Lead,2026-11-09,2026-12-17,Mitigating,QG5
-R-0087,PRG-DEL,Resources,Key Product Manager is shared with another programme,Agree priority rules with the resource owner,4,4,16,Purchasing Lead,2026-09-17,2026-10-26,Mitigating,QG1
-R-0088,PRG-DEL,Certification,Change in UL requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,2,6,Hardware Lead,2026-11-16,2026-12-24,Open,QG5
-R-0089,PRG-EMB,Certification,ATEX test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,5,10,Mechanical Lead,2026-07-17,2026-09-03,Open,QG2
-R-0090,PRG-EMB,Scope,Late customer request for cloud onboarding may change the scope,Route through change control with impact analysis,3,2,6,Software Lead,2026-04-11,2026-05-01,Mitigating,QG5
-R-0091,PRG-EMB,Resources,Key Software Lead is shared with another programme,Agree priority rules with the resource owner,4,3,12,Certification Engineer,2026-11-08,2026-12-21,Open,QG2
-R-0092,PRG-EMB,Scope,Late customer request for audio support may change the scope,Route through change control with impact analysis,2,3,6,Certification Engineer,2026-05-17,2026-05-19,Open,QG4
-R-0093,PRG-EMB,Resources,Key Certification Engineer is shared with another programme,Agree priority rules with the resource owner,3,4,12,Quality Lead,2026-09-04,2026-09-11,Open,QG2
+R-0078,PRG-DEL,Certification,FCC test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,3,6,Product Manager,2026-06-20,2026-11-27,Open,QG4
+R-0079,PRG-DEL,Technical,Driver maturity for the SoC from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,4,3,12,Industrialisation Lead,2026-09-28,2026-11-15,Mitigating,QG3
+R-0080,PRG-DEL,Supply chain,Price increase on main board could push BOM cost above target,Negotiate volume agreement and review design to cost options,2,2,4,Mechanical Lead,2026-07-01,2026-11-07,Mitigating,QG2
+R-0081,PRG-DEL,Resources,Key Purchasing Lead is shared with another programme,Agree priority rules with the resource owner,4,2,8,Certification Engineer,2026-10-30,2026-10-30,Open,QG4
+R-0082,PRG-DEL,Resources,Key Software Lead is shared with another programme,Agree priority rules with the resource owner,2,3,6,Mechanical Lead,2026-11-18,2026-12-01,Closed,QG3
+R-0083,PRG-DEL,Supply chain,Single source for main board exposes the programme to allocation,Run second source qualification in parallel,3,4,12,Software Lead,2026-08-01,2026-11-01,Mitigating,QG4
+R-0084,PRG-DEL,Resources,Loss of knowledge if the Quality Lead leaves,Pair work and document critical decisions,2,3,6,Certification Engineer,2026-08-27,2026-11-03,Mitigating,QG3
+R-0085,PRG-DEL,Supply chain,Long lead time on housing may delay QG4,Place early buy order and qualify a second source,3,4,12,Product Manager,2026-08-20,2026-10-09,Open,QG4
+R-0086,PRG-DEL,Resources,Loss of knowledge if the Purchasing Lead leaves,Pair work and document critical decisions,2,5,10,Mechanical Lead,2026-11-09,2026-11-09,Mitigating,QG5
+R-0087,PRG-DEL,Resources,Key Product Manager is shared with another programme,Agree priority rules with the resource owner,4,4,16,Purchasing Lead,2026-09-17,2026-11-08,Mitigating,QG1
+R-0088,PRG-DEL,Certification,Change in UL requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,2,6,Hardware Lead,2026-11-16,2026-11-16,Open,QG5
+R-0089,PRG-EMB,Certification,ATEX test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,5,10,Mechanical Lead,2026-07-17,2026-11-28,Open,QG2
+R-0090,PRG-EMB,Scope,Late customer request for cloud onboarding may change the scope,Route through change control with impact analysis,3,2,6,Software Lead,2026-04-11,2026-11-24,Mitigating,QG5
+R-0091,PRG-EMB,Resources,Key Software Lead is shared with another programme,Agree priority rules with the resource owner,4,3,12,Certification Engineer,2026-11-08,2026-11-08,Open,QG2
+R-0092,PRG-EMB,Scope,Late customer request for audio support may change the scope,Route through change control with impact analysis,2,3,6,Certification Engineer,2026-05-17,2026-09-26,Open,QG4
+R-0093,PRG-EMB,Resources,Key Certification Engineer is shared with another programme,Agree priority rules with the resource owner,3,4,12,Quality Lead,2026-09-04,2026-10-26,Open,QG2
 R-0094,PRG-EMB,Industrialisation,Test fixture for image sensor may not be ready for the pilot,Start fixture design from frozen interface drawings,1,5,5,Mechanical Lead,2026-10-22,2026-11-06,Closed,QG5
-R-0095,PRG-EMB,Resources,Loss of knowledge if the Purchasing Lead leaves,Pair work and document critical decisions,5,3,15,Firmware Lead,2026-09-24,2026-11-01,Open,QG2
-R-0096,PRG-EMB,Resources,Key Product Manager is shared with another programme,Agree priority rules with the resource owner,5,3,15,Quality Lead,2026-05-21,2026-06-05,Open,QG2
-R-0097,PRG-EMB,Technical,Driver maturity for the PoE controller from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,2,3,6,Purchasing Lead,2026-11-20,2027-01-09,Mitigating,QG4
-R-0098,PRG-EMB,Certification,Change in CE requirements may need extra testing,Monitor the standard update and add a buffer to the plan,4,4,16,Purchasing Lead,2026-10-02,2026-10-28,Mitigating,QG4
+R-0095,PRG-EMB,Resources,Loss of knowledge if the Purchasing Lead leaves,Pair work and document critical decisions,5,3,15,Firmware Lead,2026-09-24,2026-11-24,Open,QG2
+R-0096,PRG-EMB,Resources,Key Product Manager is shared with another programme,Agree priority rules with the resource owner,5,3,15,Quality Lead,2026-05-21,2026-11-30,Open,QG2
+R-0097,PRG-EMB,Technical,Driver maturity for the PoE controller from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,2,3,6,Purchasing Lead,2026-11-20,2026-11-20,Mitigating,QG4
+R-0098,PRG-EMB,Certification,Change in CE requirements may need extra testing,Monitor the standard update and add a buffer to the plan,4,4,16,Purchasing Lead,2026-10-02,2026-11-24,Mitigating,QG4
 R-0099,PRG-EMB,Industrialisation,Manufacturing partner not ready for the pilot run before QG4,Joint readiness review four weeks before the pilot,4,4,16,Hardware Lead,2026-09-04,2026-10-29,Closed,QG4
 R-0100,PRG-EMB,Supply chain,Long lead time on housing may delay QG5,Place early buy order and qualify a second source,4,3,12,Certification Engineer,2026-07-23,2026-09-19,Closed,QG5
 R-0101,PRG-EMB,Technical,Driver maturity for the memory from the supplier is below plan,Weekly technical sync with the supplier and a fallback feature scope,2,5,10,Certification Engineer,2026-10-07,2026-10-13,Closed,QG4
 R-0102,PRG-EMB,Scope,Unclear acceptance criteria for edge analytics,Workshop with Product Management to freeze criteria,3,4,12,Software Lead,2026-07-06,2026-07-18,Closed,QG3
-R-0103,PRG-EMB,Certification,ATEX test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,3,3,9,Quality Lead,2026-08-10,2026-08-20,Open,QG4
-R-0104,PRG-EMB,Scope,Unclear acceptance criteria for audio support,Workshop with Product Management to freeze criteria,3,5,15,Mechanical Lead,2026-09-03,2026-09-07,Mitigating,QG2
-R-0105,PRG-EMB,Technical,Thermal performance of main board not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,3,3,9,Hardware Lead,2026-08-28,2026-08-29,Mitigating,QG2
-R-0106,PRG-EMB,Scope,Unclear acceptance criteria for edge analytics,Workshop with Product Management to freeze criteria,3,4,12,Product Manager,2026-10-17,2026-11-02,Open,QG5
+R-0103,PRG-EMB,Certification,ATEX test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,3,3,9,Quality Lead,2026-08-10,2026-11-08,Open,QG4
+R-0104,PRG-EMB,Scope,Unclear acceptance criteria for audio support,Workshop with Product Management to freeze criteria,3,5,15,Mechanical Lead,2026-09-03,2026-10-01,Mitigating,QG2
+R-0105,PRG-EMB,Technical,Thermal performance of main board not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,3,3,9,Hardware Lead,2026-08-28,2026-11-09,Mitigating,QG2
+R-0106,PRG-EMB,Scope,Unclear acceptance criteria for edge analytics,Workshop with Product Management to freeze criteria,3,4,12,Product Manager,2026-10-17,2026-11-19,Open,QG5
 R-0107,PRG-EMB,Certification,Change in ATEX requirements may need extra testing,Monitor the standard update and add a buffer to the plan,3,3,9,Purchasing Lead,2026-08-14,2026-09-18,Closed,QG1
-R-0108,PRG-EMB,Resources,Key Firmware Lead is shared with another programme,Agree priority rules with the resource owner,4,3,12,Certification Engineer,2026-10-25,2026-11-11,Open,QG1
+R-0108,PRG-EMB,Resources,Key Firmware Lead is shared with another programme,Agree priority rules with the resource owner,4,3,12,Certification Engineer,2026-10-25,2026-11-27,Open,QG1
 R-0109,PRG-EMB,Supply chain,Price increase on housing could push BOM cost above target,Negotiate volume agreement and review design to cost options,3,5,15,Industrialisation Lead,2026-03-31,2026-04-10,Closed,QG3
-R-0110,PRG-EMB,Industrialisation,Manufacturing partner not ready for the pilot run before QG5,Joint readiness review four weeks before the pilot,3,4,12,Firmware Lead,2026-11-07,2026-12-04,Open,QG5
-R-0111,PRG-EMB,Supply chain,Single source for housing exposes the programme to allocation,Run second source qualification in parallel,2,4,8,Purchasing Lead,2026-07-02,2026-07-29,Open,QG5
-R-0112,PRG-EMB,Scope,Unclear acceptance criteria for a new mounting option,Workshop with Product Management to freeze criteria,1,4,4,Quality Lead,2026-05-25,2026-05-31,Open,QG1
+R-0110,PRG-EMB,Industrialisation,Manufacturing partner not ready for the pilot run before QG5,Joint readiness review four weeks before the pilot,3,4,12,Firmware Lead,2026-11-07,2026-11-21,Open,QG5
+R-0111,PRG-EMB,Supply chain,Single source for housing exposes the programme to allocation,Run second source qualification in parallel,2,4,8,Purchasing Lead,2026-07-02,2026-11-21,Open,QG5
+R-0112,PRG-EMB,Scope,Unclear acceptance criteria for a new mounting option,Workshop with Product Management to freeze criteria,1,4,4,Quality Lead,2026-05-25,2026-11-28,Open,QG1
 R-0113,PRG-EMB,Supply chain,Single source for heater exposes the programme to allocation,Run second source qualification in parallel,2,3,6,Firmware Lead,2026-04-25,2026-05-17,Closed,QG4
 R-0114,PRG-EMB,Industrialisation,Manufacturing partner not ready for the pilot run before QG5,Joint readiness review four weeks before the pilot,4,3,12,Purchasing Lead,2026-06-29,2026-07-09,Closed,QG5
-R-0115,PRG-EMB,Technical,Image quality tuning may need an extra iteration,Reserve a tuning sprint before QG3,3,3,9,Certification Engineer,2026-05-04,2026-06-11,Mitigating,QG3
+R-0115,PRG-EMB,Technical,Image quality tuning may need an extra iteration,Reserve a tuning sprint before QG3,3,3,9,Certification Engineer,2026-05-04,2026-11-01,Mitigating,QG3
 R-0116,PRG-EMB,Technical,EMC margin on the main board interface is unknown,Run a pre compliance EMC scan on the first prototypes,4,4,16,Quality Lead,2026-07-02,2026-08-09,Closed,QG1
-R-0117,PRG-FJO,Technical,EMC margin on the housing interface is unknown,Run a pre compliance EMC scan on the first prototypes,4,4,16,Certification Engineer,2026-09-28,2026-10-24,Mitigating,QG3
-R-0118,PRG-FJO,Resources,Loss of knowledge if the Hardware Lead leaves,Pair work and document critical decisions,3,3,9,Certification Engineer,2026-06-12,2026-07-18,Mitigating,QG4
-R-0119,PRG-FJO,Resources,Key Certification Engineer is shared with another programme,Agree priority rules with the resource owner,4,4,16,Mechanical Lead,2026-09-06,2026-09-25,Open,QG5
-R-0120,PRG-FJO,Resources,Loss of knowledge if the Quality Lead leaves,Pair work and document critical decisions,3,3,9,Software Lead,2026-07-05,2026-08-24,Open,QG3
-R-0121,PRG-FJO,Technical,Thermal performance of lens module not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,3,4,12,Industrialisation Lead,2026-10-20,2026-12-14,Closed,QG5
-R-0122,PRG-FJO,Scope,Late customer request for cloud onboarding may change the scope,Route through change control with impact analysis,3,5,15,Certification Engineer,2026-08-07,2026-08-11,Mitigating,QG2
-R-0123,PRG-FJO,Supply chain,Single source for memory exposes the programme to allocation,Run second source qualification in parallel,3,2,6,Quality Lead,2026-09-07,2026-10-31,Open,QG5
+R-0117,PRG-FJO,Technical,EMC margin on the housing interface is unknown,Run a pre compliance EMC scan on the first prototypes,4,4,16,Certification Engineer,2026-09-28,2026-11-29,Mitigating,QG3
+R-0118,PRG-FJO,Resources,Loss of knowledge if the Hardware Lead leaves,Pair work and document critical decisions,3,3,9,Certification Engineer,2026-06-12,2026-10-22,Mitigating,QG4
+R-0119,PRG-FJO,Resources,Key Certification Engineer is shared with another programme,Agree priority rules with the resource owner,4,4,16,Mechanical Lead,2026-09-06,2026-11-03,Open,QG5
+R-0120,PRG-FJO,Resources,Loss of knowledge if the Quality Lead leaves,Pair work and document critical decisions,3,3,9,Software Lead,2026-07-05,2026-10-08,Open,QG3
+R-0121,PRG-FJO,Technical,Thermal performance of lens module not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,3,4,12,Industrialisation Lead,2026-10-20,2026-12-01,Closed,QG5
+R-0122,PRG-FJO,Scope,Late customer request for cloud onboarding may change the scope,Route through change control with impact analysis,3,5,15,Certification Engineer,2026-08-07,2026-12-01,Mitigating,QG2
+R-0123,PRG-FJO,Supply chain,Single source for memory exposes the programme to allocation,Run second source qualification in parallel,3,2,6,Quality Lead,2026-09-07,2026-11-19,Open,QG5
 R-0124,PRG-FJO,Industrialisation,Test fixture for lens module may not be ready for the pilot,Start fixture design from frozen interface drawings,5,3,15,Hardware Lead,2026-10-09,2026-10-11,Closed,QG2
-R-0125,PRG-FJO,Supply chain,Price increase on image sensor could push BOM cost above target,Negotiate volume agreement and review design to cost options,5,3,15,Industrialisation Lead,2026-07-15,2026-07-20,Mitigating,QG4
+R-0125,PRG-FJO,Supply chain,Price increase on image sensor could push BOM cost above target,Negotiate volume agreement and review design to cost options,5,3,15,Industrialisation Lead,2026-07-15,2026-10-01,Mitigating,QG4
 R-0126,PRG-FJO,Certification,Change in FCC requirements may need extra testing,Monitor the standard update and add a buffer to the plan,2,5,10,Mechanical Lead,2026-07-17,2026-08-16,Closed,QG1
 R-0127,PRG-FJO,Supply chain,Long lead time on housing may delay QG5,Place early buy order and qualify a second source,3,5,15,Purchasing Lead,2026-06-07,2026-06-12,Closed,QG5
-R-0128,PRG-FJO,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,2,5,10,Software Lead,2026-07-10,2026-08-07,Open,QG1
-R-0129,PRG-FJO,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,4,3,12,Purchasing Lead,2026-09-26,2026-10-16,Open,QG2
+R-0128,PRG-FJO,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,2,5,10,Software Lead,2026-07-10,2026-11-10,Open,QG1
+R-0129,PRG-FJO,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,4,3,12,Purchasing Lead,2026-09-26,2026-11-20,Open,QG2
 R-0130,PRG-FJO,Technical,Image quality tuning may need an extra iteration,Reserve a tuning sprint before QG1,3,5,15,Purchasing Lead,2026-11-07,2026-11-25,Closed,QG1
-R-0131,PRG-FJO,Scope,Late customer request for dual network ports may change the scope,Route through change control with impact analysis,3,3,9,Purchasing Lead,2026-10-10,2026-11-02,Mitigating,QG2
-R-0132,PRG-FJO,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,5,3,15,Product Manager,2026-06-09,2026-07-28,Open,QG4
+R-0131,PRG-FJO,Scope,Late customer request for dual network ports may change the scope,Route through change control with impact analysis,3,3,9,Purchasing Lead,2026-10-10,2026-11-11,Mitigating,QG2
+R-0132,PRG-FJO,Scope,Late customer request for edge analytics may change the scope,Route through change control with impact analysis,5,3,15,Product Manager,2026-06-09,2026-11-30,Open,QG4
 R-0133,PRG-FJO,Resources,Loss of knowledge if the Product Manager leaves,Pair work and document critical decisions,2,2,4,Firmware Lead,2026-07-14,2026-08-02,Closed,QG1
 R-0134,PRG-FJO,Scope,Unclear acceptance criteria for dual network ports,Workshop with Product Management to freeze criteria,3,3,9,Software Lead,2026-09-24,2026-11-07,Closed,QG2
 R-0135,PRG-FJO,Supply chain,Long lead time on PoE controller may delay QG4,Place early buy order and qualify a second source,4,3,12,Industrialisation Lead,2026-08-10,2026-09-12,Closed,QG4
-R-0136,PRG-FJO,Supply chain,Single source for memory exposes the programme to allocation,Run second source qualification in parallel,2,2,4,Firmware Lead,2026-10-13,2026-10-27,Mitigating,QG5
-R-0137,PRG-FJO,Industrialisation,Manufacturing partner not ready for the pilot run before QG1,Joint readiness review four weeks before the pilot,3,3,9,Quality Lead,2026-06-16,2026-07-01,Open,QG1
-R-0138,PRG-FJO,Scope,Unclear acceptance criteria for cloud onboarding,Workshop with Product Management to freeze criteria,4,2,8,Industrialisation Lead,2026-07-05,2026-08-23,Open,QG3
-R-0139,PRG-FJO,Certification,FCC test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,4,8,Product Manager,2026-08-18,2026-10-05,Open,QG5
-R-0140,PRG-FJO,Technical,Thermal performance of image sensor not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,3,12,Mechanical Lead,2026-11-14,2026-12-17,Open,QG4
+R-0136,PRG-FJO,Supply chain,Single source for memory exposes the programme to allocation,Run second source qualification in parallel,2,2,4,Firmware Lead,2026-10-13,2026-11-29,Mitigating,QG5
+R-0137,PRG-FJO,Industrialisation,Manufacturing partner not ready for the pilot run before QG1,Joint readiness review four weeks before the pilot,3,3,9,Quality Lead,2026-06-16,2026-10-21,Open,QG1
+R-0138,PRG-FJO,Scope,Unclear acceptance criteria for cloud onboarding,Workshop with Product Management to freeze criteria,4,2,8,Industrialisation Lead,2026-07-05,2026-11-23,Open,QG3
+R-0139,PRG-FJO,Certification,FCC test slot at the external lab is not yet booked,Book the lab slot now with a provisional date,2,4,8,Product Manager,2026-08-18,2026-11-08,Open,QG5
+R-0140,PRG-FJO,Technical,Thermal performance of image sensor not yet proven at maximum ambient,Add thermal simulation and an early climate chamber test,4,3,12,Mechanical Lead,2026-11-14,2026-11-30,Open,QG4
 R-0141,PRG-FJO,Resources,Loss of knowledge if the Purchasing Lead leaves,Pair work and document critical decisions,4,3,12,Firmware Lead,2026-08-15,2026-09-16,Closed,QG1

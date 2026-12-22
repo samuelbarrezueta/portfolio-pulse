@@ -36,7 +36,7 @@ The reference date ("today") is fixed at 2026-12-01 by default so that the data 
 | probability, impact | 1 to 5 |
 | score | probability × impact (1 to 25) |
 | owner_role | Role that owns the risk |
-| raised_date, last_review_date | Dates |
+| raised_date, last_review_date | Dates. The last review is never before the risk was raised or after the reference date; rougher programmes review open risks less often |
 | status | Open, Mitigating or Closed |
 | linked_gate | Gate the risk threatens |
 

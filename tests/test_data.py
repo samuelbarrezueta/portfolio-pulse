@@ -4,7 +4,13 @@ from __future__ import annotations
 import pandas as pd
 import pytest
 
-from portfolio_pulse.data import SCHEMA, DataValidationError, load_all, load_table
+from portfolio_pulse.data import (
+    REFERENCE_DATE,
+    SCHEMA,
+    DataValidationError,
+    load_all,
+    load_table,
+)
 
 
 def test_load_all_returns_six_tables_with_parsed_dates():
@@ -31,3 +37,9 @@ def test_missing_column_is_reported(tmp_path):
 def test_missing_file_is_reported(tmp_path):
     with pytest.raises(DataValidationError, match="not found"):
         load_table("risks", tmp_path)
+
+
+def test_risk_review_dates_are_between_raised_date_and_today():
+    risks = load_all()["risks"]
+    assert (risks["last_review_date"] >= risks["raised_date"]).all()
+    assert (risks["last_review_date"] <= pd.Timestamp(REFERENCE_DATE)).all()
