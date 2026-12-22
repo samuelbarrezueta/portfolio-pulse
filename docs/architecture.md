@@ -86,7 +86,13 @@ A cited ID must exist and be among the retrieved lessons, or the answer is not g
 4. The LLM answers **only from the retrieved lessons** and cites each one by `lesson_id`.
    If nothing relevant is retrieved, it says so instead of guessing.
 
-### S4 · Steering brief (LLM)
+### S4 · Steering brief (LLM, done)
+Code: `src/portfolio_pulse/brief.py`, `scripts/make_brief.py`; examples in `docs/examples/`.
+The fact sheet is JSON built by code; "decisions needed" are selected by code (pending change
+requests, severe-and-close risks, silent amber, stale risks), Claude only words them. The
+checker (`check_brief`) also rejects uncited sentences and any number or date that is not
+in the fact sheet; one retry with the problems listed, then the brief is rejected.
+
 - Input: S1 metrics, S2 flags and S3 lessons, passed as structured context.
 - Output: a one page brief per programme and for the portfolio:
   status, top risks, decisions needed, relevant lessons.
@@ -120,11 +126,13 @@ portfolio-pulse/
 ├── docs/
 │   ├── architecture.md       # this file
 │   ├── data_dictionary.md
+│   ├── examples/             # S4 example briefs
 │   └── img/                  # charts for the README
 ├── scripts/
 │   ├── generate_dataset.py   # S0
 │   ├── make_charts.py        # S1 chart
 │   ├── ask_lessons.py        # S3 command line question
+│   ├── make_brief.py         # S4 steering brief
 │   └── list_alerts.py        # S2 alerts as Markdown
 ├── src/portfolio_pulse/
 │   ├── data.py               # load and validate the CSV files

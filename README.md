@@ -113,6 +113,37 @@ Example (question 12):
 > increase on the IR illuminator did the same [LL-0028]. Both lessons recommend locking volume
 > agreements for the top ten BOM items before design freeze [LL-0014][LL-0028].
 
+## Steering brief (S4)
+
+A one-page brief for the steering committee, per programme or for the whole portfolio,
+written by Claude and **checked sentence by sentence by code**.
+
+1. **Facts by code:** [brief.py](src/portfolio_pulse/brief.py) builds a fact sheet from S1
+   metrics, S2 alerts, S3 lessons and the change register. Every number is computed and
+   rounded in Python. The *decisions needed* are chosen by code too: pending change
+   requests, severe risks threatening the next gate, a status that contradicts the data,
+   and risks nobody has reviewed.
+2. **Words by Claude:** Opus 5.6 writes four sections (status, top risks, decisions needed,
+   relevant lessons) from the fact sheet alone.
+3. **Checked before anyone sees it:** the brief is rejected if a section is missing, a
+   sentence cites no record, a cited ID is unknown or not in the fact sheet, or a number or
+   date does not appear in the fact sheet. Claude gets the list of problems and one retry;
+   a second failure means no brief, only the problems.
+
+Example briefs, all accepted on the first draft (about 4 cents each):
+[Atlas](docs/examples/steering_brief_atlas.md) ·
+[Ember](docs/examples/steering_brief_ember.md) ·
+[Portfolio](docs/examples/steering_brief_portfolio.md)
+
+From the Atlas brief:
+
+> - Will the committee approve or reject "Add audio support" from Product Management,
+>   pending for 417 days, with an impact of 13 days and 17 kEUR [CR-0003]?
+
+**What the checker does not catch:** it proves every fact is traceable, not that every
+judgement is right. A word like "highest" or "stayed" is not verified by code, so the
+brief still needs a human read before it goes to the committee.
+
 ## Roadmap
 
 | Stage | What | Status |
@@ -121,8 +152,8 @@ Example (question 12):
 | S1 | Portfolio health metrics: schedule slip, cost burn ratio, risk exposure, status trend | ✅ Done |
 | S2 | Risk early warning: stale, severe and close, concentration and silent amber alerts | ✅ Done |
 | S3 | Lessons learned search (RAG): ask a question, get an answer that cites past lessons | ✅ Done |
-| S4 | Steering committee brief generated from the data, with every claim traced to a record | Next |
-| S5 | Simple web interface and evaluation of answer quality | Planned |
+| S4 | Steering committee brief generated from the data, with every claim traced to a record | ✅ Done |
+| S5 | Simple web interface and evaluation of answer quality | Next |
 
 ## Quick start
 
@@ -141,6 +172,8 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 python scripts/ask_lessons.py "How early should we book certification labs?"
 python eval/run_eval.py                     # search quality only (free)
 python eval/run_eval.py --with-claude       # full evaluation (about $0.10)
+python scripts/make_brief.py PRG-ATL         # steering brief for Atlas (about $0.04)
+python scripts/make_brief.py portfolio --facts   # the fact sheet only (free)
 ```
 
 Python 3.11 or later. The dataset generator needs only the standard library.

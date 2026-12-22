@@ -14,7 +14,7 @@ Effort assumes about 4 to 6 hours a week alongside a full time job and a job sea
 | M1 | S1 portfolio health | 4 Jan 2027 | ✅ Done |
 | M2 | S2 risk early warning | 11 Jan 2027 | ✅ Done |
 | M3 | S3 lessons search (RAG) | 25 Jan 2027 | ✅ Done |
-| M4 | S4 steering brief | 8 Feb 2027 | Brief generated with every sentence cited and validated |
+| M4 | S4 steering brief | 8 Feb 2027 | ✅ Done |
 | M5 | S5 web app and launch | 22 Feb 2027 | App deployed, demo GIF in README, LinkedIn post published |
 
 **Showcase checkpoints:** pin the repository on the GitHub profile after M1; add it to
@@ -50,10 +50,10 @@ the CV and LinkedIn after M3; publish the LinkedIn post at M5.
 - [x] Prompt rule: answer only from retrieved lessons; say so when nothing is relevant
 
 ## M4 · S4 steering brief
-- [ ] `src/portfolio_pulse/brief.py`: build structured context from S1, S2 and S3
-- [ ] Brief template: status, top risks, decisions needed, relevant lessons
-- [ ] Validator rejects a brief with an unknown ID or a number not present in the context
-- [ ] Example brief saved to `docs/examples/steering_brief_atlas.md`
+- [x] `src/portfolio_pulse/brief.py`: build structured context from S1, S2 and S3
+- [x] Brief template: status, top risks, decisions needed, relevant lessons
+- [x] Validator rejects a brief with an unknown ID or a number not present in the context
+- [x] Example brief saved to `docs/examples/steering_brief_atlas.md`
 
 ## M5 · S5 web app and launch
 - [ ] `app/streamlit_app.py`: dashboard, alerts, lessons chat, brief generator
