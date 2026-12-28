@@ -1,4 +1,6 @@
 # Pinned for reproducible metrics and charts. Install with: pip install -r requirements.txt
+# CPU-only PyTorch: no GPU is needed for a small embedding model, and the wheel is far smaller
+--extra-index-url https://download.pytorch.org/whl/cpu
 pandas==3.1.2
 numpy==2.5.5
 matplotlib==3.11.2
@@ -8,5 +10,8 @@ PyYAML==6.0.5
 anthropic==2.24.0
 sentence-transformers==6.3.0
 torch==2.16.0
+# S5 web app
+streamlit==1.69.0
+plotly==7.3.0
 # The project itself, so `import portfolio_pulse` works from scripts and the app
 -e .

@@ -5,6 +5,12 @@ It answers the questions a PMO lead asks every week: which programmes are slippi
 which risks are getting worse, what did we learn last time this happened, and what
 should go to the steering committee.
 
+![Portfolio Pulse demo: portfolio dashboard, early warning alerts, lessons search and steering brief](docs/img/demo.gif)
+
+**Numbers by code. Words by AI. Every claim traced to a record.** Python computes every
+metric and alert; Claude only writes text from facts it is given, cites a record for each
+claim, and code checks the citations, numbers and dates before anything is shown.
+
 > **All data in this repository is synthetic.** The company (Northwind Devices), the
 > programmes, the people and every number are invented by `scripts/generate_dataset.py`.
 > No real company data is used.
@@ -144,6 +150,27 @@ From the Atlas brief:
 judgement is right. A word like "highest" or "stayed" is not verified by code, so the
 brief still needs a human read before it goes to the committee.
 
+## Web app (S5)
+
+`streamlit run app/streamlit_app.py` opens four tabs: the portfolio dashboard (interactive
+Plotly version of the chart above), the early warning alerts with a programme filter, the
+lessons search and the steering brief, with the fact sheet Claude was given.
+
+**Public by default, live AI by password.** Without a password the app shows everything
+that code computes (metrics, alerts, lesson search results) plus the pre-generated Claude
+answers and briefs from this repository, so a visitor costs nothing. Entering the password
+turns on live Claude calls, capped at 20 per session. The password and the API key are
+Streamlit secrets, never in the repository; see
+[.streamlit/secrets.toml.example](.streamlit/secrets.toml.example).
+
+**Deploying to Streamlit Community Cloud:** create an app from this repository with
+`app/streamlit_app.py` as the main file, then paste `ANTHROPIC_API_KEY` and `APP_PASSWORD`
+into the app's Secrets. `requirements.txt` installs CPU-only PyTorch, which is all the
+embedding model needs.
+
+The demo GIF above is recorded by [scripts/make_demo_gif.py](scripts/make_demo_gif.py), which
+starts the app and drives it with a headless browser (Playwright), using only the free examples.
+
 ## Roadmap
 
 | Stage | What | Status |
@@ -153,7 +180,7 @@ brief still needs a human read before it goes to the committee.
 | S2 | Risk early warning: stale, severe and close, concentration and silent amber alerts | ✅ Done |
 | S3 | Lessons learned search (RAG): ask a question, get an answer that cites past lessons | ✅ Done |
 | S4 | Steering committee brief generated from the data, with every claim traced to a record | ✅ Done |
-| S5 | Simple web interface and evaluation of answer quality | Next |
+| S5 | Web app: dashboard, alerts, lessons search and brief, public examples with password-gated live AI | ✅ Done |
 
 ## Quick start
 
@@ -174,6 +201,10 @@ python eval/run_eval.py                     # search quality only (free)
 python eval/run_eval.py --with-claude       # full evaluation (about $0.10)
 python scripts/make_brief.py PRG-ATL         # steering brief for Atlas (about $0.04)
 python scripts/make_brief.py portfolio --facts   # the fact sheet only (free)
+
+streamlit run app/streamlit_app.py          # the web app (S5)
+pip install -r requirements-dev.txt && python -m playwright install chromium
+python scripts/make_demo_gif.py             # re-record docs/img/demo.gif (free)
 ```
 
 Python 3.11 or later. The dataset generator needs only the standard library.

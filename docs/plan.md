@@ -56,11 +56,11 @@ the CV and LinkedIn after M3; publish the LinkedIn post at M5.
 - [x] Example brief saved to `docs/examples/steering_brief_atlas.md`
 
 ## M5 · S5 web app and launch
-- [ ] `app/streamlit_app.py`: dashboard, alerts, lessons chat, brief generator
-- [ ] Deploy to Streamlit Community Cloud with the API key as a secret
-- [ ] Demo GIF (under 30 seconds) at the top of the README
-- [ ] Final README pass: problem, solution, architecture, results, how to run
-- [ ] LinkedIn post and a CV bullet that link to the repository
+- [x] `app/streamlit_app.py`: dashboard, alerts, lessons chat, brief generator
+- [ ] Deploy to Streamlit Community Cloud with the API key as a secret (repository ready; needs the owner's account)
+- [x] Demo GIF (under 30 seconds) at the top of the README
+- [x] Final README pass: problem, solution, architecture, results, how to run
+- [ ] LinkedIn post and a CV bullet that link to the repository (drafted; publish after deploying)
 
 ## Risks
 | Risk | Response |

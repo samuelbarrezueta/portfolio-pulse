@@ -33,6 +33,7 @@ python scripts/list_alerts.py           # print S2 alerts as Markdown
 python eval/run_eval.py [--with-claude] # S3 evaluation; --with-claude costs about $0.10
 python scripts/make_brief.py PRG-ATL    # S4 brief (about $0.04); `portfolio` for all
 streamlit run app/streamlit_app.py      # run the app (S5)
+python scripts/make_demo_gif.py         # re-record the README GIF (needs requirements-dev.txt)
 ```
 
 ## Current status
@@ -41,7 +42,8 @@ streamlit run app/streamlit_app.py      # run the app (S5)
 - S2 risk early warning: done (`early_warning.py`, `scripts/list_alerts.py`, tests).
 - S3 lessons search: done (`lessons_rag.py`, `citations.py`, `eval/`; Claude Opus 5.6).
 - S4 steering brief: done (`brief.py`, `scripts/make_brief.py`, examples in `docs/examples/`).
-- Next: S5 Streamlit app in `app/streamlit_app.py`.
+- S5 web app: done (`app/streamlit_app.py`; public examples, live AI behind `APP_PASSWORD`).
+- Next: deploy to Streamlit Community Cloud, then the launch post.
 
 ## Conventions
 - Python 3.11+, type hints, small pure functions that are easy to test.

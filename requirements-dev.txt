@@ -1,0 +1,5 @@
+# Tools for recording the README demo GIF (scripts/make_demo_gif.py). Not needed to run the app.
+# After installing: python -m playwright install chromium
+-r requirements.txt
+playwright==1.66.1
+pillow==13.0.0

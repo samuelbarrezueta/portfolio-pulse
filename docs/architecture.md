@@ -101,9 +101,17 @@ in the fact sheet; one retry with the problems listed, then the brief is rejecte
   Numbers are copied from S1 and S2, never computed by the model.
 
 ### S5 · Web app and evaluation
-- Streamlit app: portfolio dashboard (S1, S2), lessons chat (S3), brief generator (S4).
-- Evaluation: a small set of test questions with expected lesson IDs, measuring
-  retrieval hit rate and citation validity.
+- Streamlit app (`app/streamlit_app.py`), four tabs: portfolio dashboard (S1, Plotly),
+  early warning alerts (S2), lessons search (S3) and steering brief (S4).
+- The app adds no logic of its own: every number, alert, search result, prompt and check
+  comes from the stage modules, so the app and the scripts always agree.
+- Cost control: public visitors see code output plus the pre-generated Claude answers
+  (`eval/results.json`) and briefs (`docs/examples/`). Live Claude calls need both
+  `ANTHROPIC_API_KEY` and `APP_PASSWORD` as Streamlit secrets and the password typed in the
+  sidebar; at most 20 live calls per session.
+- Evaluation: the S3 evaluation (`eval/`) measures retrieval hit rate, citation validity
+  and no-answer handling; the S4 checker validates every brief before it is shown.
+- Demo: `scripts/make_demo_gif.py` drives the app with Playwright and writes `docs/img/demo.gif`.
 
 ## Proposed stack
 | Layer | Choice | Why |
@@ -142,6 +150,7 @@ portfolio-pulse/
 │   ├── brief.py              # S4
 │   └── citations.py          # citation validator used by S3 and S4
 ├── eval/                     # S3 test questions, runner and results
-├── app/streamlit_app.py      # S5
+├── app/streamlit_app.py      # S5 web app
+├── .streamlit/               # app config and a secrets template (real secrets gitignored)
 └── tests/
 ```
