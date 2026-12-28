@@ -12,6 +12,7 @@ items = ui.attention()
 st.title("Portfolio overview")
 st.caption(f"Northwind Devices · {totals['programmes']} hardware programmes · "
            f"as of {ui.REFERENCE_DATE:%d %B %Y}")
+ui.tour_start_box()
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Programmes late", f"{totals['programmes_late']} of {totals['programmes']}",
@@ -28,6 +29,21 @@ if c3.button("See them", key="see-high-risks", icon=":material/arrow_forward:", 
                              "risk_programmes": [], "risk_statuses": ["Open"]})
     st.session_state.pop("risk", None)
     st.switch_page(ui.PAGES["risks"])
+
+kinds = [sum(i.kind == k for i in items) for k in ui.KINDS]
+with st.expander("How these numbers are calculated", icon=":material/calculate:"):
+    st.markdown(f"""
+| Number | Rule | Today |
+|---|---|---|
+| Programmes late | Programmes whose forecast end date is after the baseline end date | {totals['programmes_late']} of {totals['programmes']} |
+| Spend vs plan | Actual cost ÷ budget planned by today, minus 1. *Planned by today* = budget × share of the baseline duration already elapsed | {totals['actual_cost_keur']:,} ÷ {totals['planned_spend_keur']:,.0f} kEUR − 1 = {ui.spend_vs_plan(totals['cost_burn_ratio'])} |
+| High risks open | Open risks whose score (probability × impact, each 1 to 5) is 15 or more | {totals['high_risks']} |
+| Items needing attention | Statuses to confirm + severe risks near a gate + change requests waiting + programmes with overdue reviews | {' + '.join(map(str, kinds))} = {len(items)} |
+""")
+    st.caption("Computed in Python by [health.py](https://github.com/samuelbarrezueta/portfolio-pulse/"
+               "blob/main/src/portfolio_pulse/health.py) and [attention.py](https://github.com/"
+               "samuelbarrezueta/portfolio-pulse/blob/main/src/portfolio_pulse/attention.py), "
+               "with tests on hand-made data. No AI touches a number.")
 
 st.subheader("Programmes")
 st.caption("Worst first. Click a row to open the programme.")

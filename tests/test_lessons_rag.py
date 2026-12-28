@@ -148,3 +148,36 @@ def test_eval_questions_reference_real_lessons():
     for q in questions:
         assert set(q["expected"]) <= ids, q["id"]
     assert sum(1 for q in questions if not q["expected"]) >= 1
+
+
+def test_stored_embedder_uses_stored_vectors_and_loads_the_model_only_for_new_text(tmp_path):
+    from portfolio_pulse.lessons_rag import StoredEmbedder, save_vectors
+
+    class CountingEmbedder:
+        name = "test-model"
+        calls: list[list[str]] = []
+
+        def encode(self, texts):
+            self.calls.append(list(texts))
+            return np.full((len(texts), 2), 9.0)
+
+    path = tmp_path / "vectors.npz"
+    save_vectors(path, ["a", "b"], np.array([[1.0, 0.0], [0.0, 1.0]]), "test-model")
+    fallback = CountingEmbedder()
+    emb = StoredEmbedder(path, fallback=lambda: fallback, model_name="test-model")
+
+    assert emb.encode(["b", "a"]).tolist() == [[0.0, 1.0], [1.0, 0.0]]
+    assert not emb.loaded_model and fallback.calls == []
+    assert emb.encode(["a", "new", "new"]).tolist() == [[1.0, 0.0], [9.0, 9.0], [9.0, 9.0]]
+    assert fallback.calls == [["new"]]
+    emb.encode(["new"])
+    assert fallback.calls == [["new"]]  # remembered
+
+
+def test_stored_embedder_ignores_vectors_from_another_model(tmp_path):
+    from portfolio_pulse.lessons_rag import StoredEmbedder, save_vectors
+
+    path = tmp_path / "vectors.npz"
+    save_vectors(path, ["a"], np.array([[1.0, 0.0]]), "old-model")
+    emb = StoredEmbedder(path, fallback=lambda: None, model_name="new-model")
+    assert emb._store == {}

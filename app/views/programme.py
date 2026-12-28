@@ -8,12 +8,18 @@ import ui
 data, h, names = ui.data(), ui.health(), ui.names()
 order = list(h.assign(o=h["status"].map(ui.STATUS_ORDER))
              .sort_values(["o", "end_slip_days"], ascending=[True, False]).index)
+ui.from_url("programme", "programme", order)
 pid = ui.synced_picker(st.segmented_control, "Programme", order, "programme", order[0],
                        format_func=lambda p: names[p])
 prg = data["programmes"].set_index("programme_id").loc[pid]
 row = h.loc[pid]
 
-st.title(f"{prg['name']} · {prg['product']}")
+ui.to_url("programme", pid)
+
+title, share = st.columns([6, 1], vertical_alignment="bottom")
+title.title(f"{prg['name']} · {prg['product']}")
+with share:
+    ui.share_link(f"{prg['name']}")
 st.caption(f"{pid} · Programme manager {prg['programme_manager']} · current gate "
            f"{prg['current_gate']} · budget {prg['budget_keur']:,} kEUR")
 
@@ -34,6 +40,20 @@ c2.metric("Spend vs plan", ui.spend_vs_plan(row["cost_burn_ratio"]),
 c3.metric("Risk exposure", int(row["risk_exposure"]),
           help="Sum of probability × impact over open and mitigating risks.")
 c4.metric("High risks open", int(row["high_risks"]))
+ui.tour_callout(1)
+
+n_active = int(data["risks"][(data["risks"]["programme_id"] == pid)
+                              & data["risks"]["status"].isin(["Open", "Mitigating"])].shape[0])
+with st.expander("How these numbers are calculated", icon=":material/calculate:"):
+    st.markdown(f"""
+| Number | Rule | {prg['name']} today |
+|---|---|---|
+| Late by | Forecast end date minus baseline end date | {ui.fmt_date(prg['forecast_end'])} − {ui.fmt_date(prg['planned_end'])} = {row['end_slip_days']} days |
+| Spend vs plan | Actual cost ÷ (budget × share of the baseline duration elapsed), minus 1 | {prg['actual_cost_keur']:,} ÷ ({prg['budget_keur']:,} × {row['elapsed_fraction']:.2f}) − 1 = {ui.spend_vs_plan(row['cost_burn_ratio'])} |
+| Risk exposure | Sum of probability × impact over open and mitigating risks | sum over {n_active} risks = {int(row['risk_exposure'])} |
+| High risks open | Open risks scoring 15 or more | {int(row['high_risks'])} |
+| Gate slip (chart) | Actual or forecast date minus planned date, per quality gate | from the gate plan |
+""")
 
 # ---------------------------------------------------------------- gate timeline
 gates = data["gates"][data["gates"]["programme_id"] == pid].sort_values("gate")

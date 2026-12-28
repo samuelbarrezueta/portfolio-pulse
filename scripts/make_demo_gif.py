@@ -49,12 +49,6 @@ def scroll(page: Page, pixels: int) -> None:
     page.wait_for_timeout(800)
 
 
-def click_row(page: Page, table: int, row: int) -> None:
-    """Click a row's selection cell in a Streamlit dataframe (drawn on a canvas)."""
-    box = page.locator("[data-testid=stDataFrame]").nth(table).bounding_box()
-    page.mouse.click(box["x"] + 18, box["y"] + 35 * (row + 1) + 17)
-
-
 def tour(page: Page) -> list[tuple[bytes, float]]:
     """Return (screenshot, seconds on screen) for each frame."""
     frames: list[tuple[bytes, float]] = []
@@ -62,38 +56,34 @@ def tour(page: Page) -> list[tuple[bytes, float]]:
     def snap(hold: float) -> None:
         frames.append((page.screenshot(), hold))
 
-    # 1. Overview: headline numbers, programmes worst first, what needs attention
+    # The built-in "Start here" tour: one problem from the dashboard to the committee
     page.get_by_text("Portfolio overview").first.wait_for(timeout=120_000)
     settle(page, 4)
-    snap(3.5)
-    scroll(page, 420)
-    snap(3.0)
-    scroll(page, -420)
-
-    # 2. Click Ember's row: the programme page with its quality gate timeline
-    click_row(page, 0, 0)
-    settle(page, 3)
-    snap(3.5)
-
-    # 3. Open a severe risk from the programme's attention list: its full card
-    scroll(page, 600)
-    page.locator('[data-testid="stHorizontalBlock"]').filter(has_text="R-0095 scores").last \
-        .get_by_role("button").first.click()
-    settle(page, 3)
     snap(4.0)
-
-    # 4. Lessons search with a cited answer
-    page.get_by_role("link", name="Ask the lessons").click()
-    settle(page)
-    snap(3.5)
-
-    # 5. Steering brief, checking one cited record
-    page.get_by_role("link", name="Steering brief").click()
+    page.get_by_role("button", name="Start the tour").click()
+    settle(page, 3)
+    snap(4.5)
+    page.get_by_role("button", name="Next step").click()
+    settle(page, 3)
+    snap(5.0)
+    page.get_by_role("button", name="Next step").click()
     settle(page)
     page.locator("[data-testid=stSelectbox]").filter(has_text="Check a cited record").click()
-    page.get_by_role("option", name=re.compile(r"^R-0095")).click()
+    page.get_by_role("option", name=re.compile(r"^R-0104")).click()
     settle(page)
-    snap(4.5)
+    snap(5.0)
+
+    # The risk heat map: click the high-probability, high-impact cell
+    page.get_by_role("button", name="Finish tour").click()
+    settle(page)
+    page.get_by_role("link", name="Risk register").click()
+    settle(page, 3)
+    cell = page.locator(".js-plotly-plot .point").nth((3 - 1) * 5 + (5 - 1))
+    box = cell.bounding_box()
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    settle(page)
+    page.mouse.move(1425, 500)
+    snap(4.0)
     return frames
 
 

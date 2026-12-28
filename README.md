@@ -157,14 +157,21 @@ portfolio down to a single risk:
 
 | Page | What it shows |
 |---|---|
-| Overview | Headline numbers, programmes worst first (click one to open it) and what needs attention this week: statuses to confirm, severe risks near a gate, change requests waiting, overdue reviews |
+| Overview | A 60-second guided tour for first-time visitors, headline numbers with how each is calculated, programmes worst first (click one to open it) and what needs attention this week: statuses to confirm, severe risks near a gate, change requests waiting, overdue reviews |
 | Programmes | Status and 12 weeks of reports, a quality gate timeline (plan vs actual and forecast), its attention items, risks, change requests and weekly reports |
-| Risk register | Every risk with filters; click one for its detail, the alerts on it and similar past lessons |
+| Risk register | A clickable 5 × 5 probability × impact heat map, filters and every risk; click one for its detail, the alerts on it and similar past lessons |
 | Ask the lessons | Cited answers from past lessons |
 | Steering brief | The checked brief, with every cited record one click away |
 
 The attention list is chosen by code ([attention.py](src/portfolio_pulse/attention.py)), with
-the same rules as the decisions in the S4 brief.
+the same rules as the decisions in the S4 brief. Programme and risk pages have their own
+address (for example `/risks?risk=R-0104`), so a link can be shared.
+
+**Fast start:** the vectors of every text the app already knows (lessons, example questions,
+each risk's "similar lessons" query, the brief queries) are stored in
+`data/embeddings/vectors.npz`, built by `scripts/build_embeddings.py`. The embedding model
+only loads when a visitor types a question of their own; a test fails if the stored vectors
+fall out of date with the data.
 
 **Public by default, live AI by password.** Without a password the app shows everything
 that code computes (metrics, alerts, lesson search results) plus the pre-generated Claude
@@ -212,6 +219,7 @@ python eval/run_eval.py --with-claude       # full evaluation (about $0.10)
 python scripts/make_brief.py PRG-ATL         # steering brief for Atlas (about $0.04)
 python scripts/make_brief.py portfolio --facts   # the fact sheet only (free)
 
+python scripts/build_embeddings.py          # store search vectors for a fast app start
 streamlit run app/streamlit_app.py          # the web app (S5)
 pip install -r requirements-dev.txt && python -m playwright install chromium
 python scripts/make_demo_gif.py             # re-record docs/img/demo.gif (free)

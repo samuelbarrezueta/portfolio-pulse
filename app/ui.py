@@ -10,6 +10,7 @@ import json
 import os
 import re
 from pathlib import Path
+from urllib.parse import urlencode
 
 import pandas as pd
 import streamlit as st
@@ -19,7 +20,7 @@ from portfolio_pulse.citations import ID_PATTERN, extract_ids
 from portfolio_pulse.data import REFERENCE_DATE, load_all
 from portfolio_pulse.early_warning import early_warnings
 from portfolio_pulse.health import portfolio_health
-from portfolio_pulse.lessons_rag import LessonIndex, SentenceTransformerEmbedder, load_lessons
+from portfolio_pulse.lessons_rag import LessonIndex, StoredEmbedder, load_lessons
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_LIVE_CALLS = 20
@@ -37,6 +38,9 @@ KIND_ICON = {"confirm_status": ":material/visibility_off:",
              "approve_mitigation": ":material/warning:",
              "decide_change_request": ":material/gavel:",
              "require_risk_reviews": ":material/schedule:"}
+# Probability x impact zones of the 5 x 5 matrix; 15+ is the high-risk threshold of S1.
+RISK_BANDS = [(15, "High (15+)", "#f4b6b6"), (8, "Medium (8–14)", "#fde3a1"),
+              (1, "Low (1–7)", "#c4ebca")]
 EXAMPLE_BRIEFS = {"PRG-ATL": "atlas", "PRG-EMB": "ember", "portfolio": "portfolio"}
 
 
@@ -67,9 +71,22 @@ def record_alerts():
     return alerts_by_record(alerts())
 
 
-@st.cache_resource(show_spinner="Loading the lesson search model…")
+@st.cache_resource(show_spinner=False)
 def lesson_index() -> LessonIndex:
-    return LessonIndex.build(load_lessons(), SentenceTransformerEmbedder())
+    """Stored vectors for every known text; the model loads only for a new question."""
+    return LessonIndex.build(load_lessons(), StoredEmbedder(), cache_dir=None)
+
+
+def risk_query(title: str, mitigation: str) -> str:
+    """The 'similar lessons' query for a risk; scripts/build_embeddings.py stores its vector."""
+    return f"{title}. {mitigation}"
+
+
+def search_lessons(query: str, k: int = 5):
+    if not lesson_index().embedder.loaded_model and query not in lesson_index().embedder._store:
+        with st.spinner("Loading the search model for a new question (first time only)…"):
+            return lesson_index().search(query, k=k)
+    return lesson_index().search(query, k=k)
 
 
 @st.cache_data
@@ -133,19 +150,40 @@ def demote_headings(markdown: str) -> str:
 # --------------------------------------------------------------------------- navigation
 
 def go(record_id: str) -> None:
-    """Open the page where a record lives."""
+    """Open the page where a record lives, with a shareable address."""
     if record_id.startswith("R-"):
         risk = data()["risks"].set_index("risk_id").loc[record_id]
         st.session_state["risk"] = record_id
         st.session_state["programme"] = risk["programme_id"]
-        st.switch_page(PAGES["risks"])
+        st.switch_page(PAGES["risks"], query_params={"risk": record_id})
     if record_id.startswith("CR-"):
-        change = data()["changes"].set_index("change_id").loc[record_id]
-        st.session_state["programme"] = change["programme_id"]
-        st.switch_page(PAGES["programme"])
+        record_id = data()["changes"].set_index("change_id").loc[record_id, "programme_id"]
     if record_id.startswith("PRG-"):
         st.session_state["programme"] = record_id
-        st.switch_page(PAGES["programme"])
+        st.switch_page(PAGES["programme"], query_params={"programme": record_id})
+
+
+def from_url(param: str, state_key: str, valid) -> None:
+    """Apply ?param=value from the address once, e.g. when a shared link is opened."""
+    value, seen = st.query_params.get(param), f"_url_{param}"
+    if value and value in valid and value != st.session_state.get(seen):
+        st.session_state[state_key] = value
+    st.session_state[seen] = value
+
+
+def to_url(param: str, value: str) -> None:
+    """Keep the address bar pointing at what is on screen, so it can be shared."""
+    if st.query_params.get(param) != value:
+        st.query_params[param] = value
+    st.session_state[f"_url_{param}"] = value
+
+
+def share_link(label: str) -> None:
+    with st.popover("Share", icon=":material/link:"):
+        st.caption(f"Link to {label}")
+        base = (st.context.url or "").split("?")[0]
+        query = urlencode(st.query_params.to_dict())
+        st.code(f"{base}?{query}" if query else base, language=None, wrap_lines=True)
 
 
 def synced_picker(widget, label: str, options: list, state_key: str, default, **kwargs):
@@ -221,7 +259,7 @@ def risk_card(risk_id: str, show_lessons: bool = True, key: str = "risk") -> Non
     if show_lessons:
         st.markdown("**Similar past lessons**")
         st.caption("Closest lessons by meaning, found by the local search model (no AI cost).")
-        for hit in lesson_index().search(f"{r['title']}. {r['mitigation']}", k=3):
+        for hit in search_lessons(risk_query(r["title"], r["mitigation"]), k=3):
             lesson_expander(hit.lesson, hit.score)
 
 
@@ -323,3 +361,86 @@ def export_api_key() -> None:
     key = _secret("ANTHROPIC_API_KEY")
     if key and "ANTHROPIC_API_KEY" not in os.environ:
         os.environ["ANTHROPIC_API_KEY"] = key
+
+
+# --------------------------------------------------------------------------- guided tour
+
+@st.cache_data
+def tour_story() -> dict:
+    """The tour follows the portfolio's clearest problem, chosen by code: the programme
+    whose report contradicts its risks, and its severe risk that has gone longest unreviewed."""
+    items = attention()
+    silent = next((i for i in items if i.kind == "confirm_status"), None)
+    pid = silent.programme_id if silent else health().index[0]
+    severe = [i.target for i in items if i.kind == "approve_mitigation" and i.programme_id == pid]
+    risks = data()["risks"].set_index("risk_id")
+    rid = max(severe, key=lambda r: days_ago(risks.loc[r, "last_review_date"])) if severe else None
+    alert = next((a for a in record_alerts().get(rid, []) if a.rule == "severe_and_close"), None)
+    return {"programme": pid, "name": names()[pid], "headline": silent.headline if silent else "",
+            "risk": rid, "score": int(risks.loc[rid, "score"]) if rid else 0,
+            "gate": alert.values["linked_gate"] if alert else "",
+            "days_to_gate": alert.values["days_to_gate"] if alert else 0,
+            "reviewed": days_ago(risks.loc[rid, "last_review_date"]) if rid else 0,
+            "brief": pid if example_brief(pid) else "portfolio"}
+
+
+def tour_go(step: int) -> None:
+    t = tour_story()
+    st.session_state["tour"] = step
+    if step == 1:
+        st.session_state["programme"] = t["programme"]
+        st.switch_page(PAGES["programme"], query_params={"programme": t["programme"]})
+    if step == 2:
+        st.session_state["risk"] = t["risk"]
+        st.switch_page(PAGES["risks"], query_params={"risk": t["risk"]})
+    if step == 3:
+        st.session_state["brief_target"] = t["brief"]
+        st.switch_page(PAGES["brief"])
+
+
+def tour_start_box() -> None:
+    if st.session_state.get("tour_hidden"):
+        return
+    t = tour_story()
+    with st.container(border=True):
+        left, right = st.columns([4, 1], vertical_alignment="center")
+        left.markdown(f"**New here? Take the 60-second tour.** Follow one problem from the "
+                      f"dashboard to the steering committee: {t['name']}'s status, the risk "
+                      f"nobody reviewed, and the brief that flags both.")
+        if right.button("Start the tour", type="primary", icon=":material/play_arrow:",
+                        width="stretch"):
+            tour_go(1)
+        if right.button("Hide", type="tertiary", width="stretch"):
+            st.session_state["tour_hidden"] = True
+            st.rerun()
+
+
+def tour_callout(step: int) -> None:
+    """The tour's note for this page, shown only while the tour is on this step."""
+    if st.session_state.get("tour") != step:
+        return
+    t = tour_story()
+    text = {
+        1: f"**Step 1 of 3 · The report and the data disagree.** {t['headline']}. Compare the "
+           f"official status, the weekly reports and the high risks below. Code spotted this; "
+           f"no AI was involved.",
+        2: f"**Step 2 of 3 · A severe risk nobody is watching.** {t['risk']} scores "
+           f"{t['score']}, threatens {t['gate']} in {t['days_to_gate']} days and was last "
+           f"reviewed {t['reviewed']} days ago. Both alerts come from simple, tested rules.",
+        3: f"**Step 3 of 3 · The brief for the committee.** Claude wrote it from facts computed "
+           f"in Python, and code checked every sentence, number and date. Find {t['risk']} in "
+           f"it, then pick any cited record on the right to check it yourself.",
+    }[step]
+    with st.container(border=True):
+        st.markdown(f":material/explore: {text}")
+        a, b, _ = st.columns([1, 1, 3])
+        if step < 3 and a.button("Next step", type="primary", icon=":material/arrow_forward:",
+                                 key=f"tour-next-{step}", width="stretch"):
+            tour_go(step + 1)
+        if (b if step < 3 else a).button("End tour" if step < 3 else "Finish tour",
+                                         key=f"tour-end-{step}", width="stretch"):
+            st.session_state.pop("tour", None)
+            st.session_state["tour_hidden"] = True
+            if step == 3:
+                st.switch_page(PAGES["overview"])
+            st.rerun()

@@ -34,6 +34,7 @@ python eval/run_eval.py [--with-claude] # S3 evaluation; --with-claude costs abo
 python scripts/make_brief.py PRG-ATL    # S4 brief (about $0.04); `portfolio` for all
 streamlit run app/streamlit_app.py      # run the app (S5)
 python scripts/make_demo_gif.py         # re-record the README GIF (needs requirements-dev.txt)
+python scripts/build_embeddings.py      # re-store search vectors after regenerating data
 ```
 
 ## Current status

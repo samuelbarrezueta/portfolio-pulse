@@ -82,6 +82,44 @@ class SentenceTransformerEmbedder:
         return np.asarray(self._model.encode(texts, normalize_embeddings=True))
 
 
+STORED_VECTORS = DATA_DIR.parent / "embeddings" / "vectors.npz"
+
+
+class StoredEmbedder:
+    """Serves vectors computed in advance (scripts/build_embeddings.py) and loads the real
+    model only for text it has not seen, such as a visitor's own question. This keeps the
+    app's start fast: most pages never import PyTorch."""
+
+    def __init__(self, path: Path = STORED_VECTORS, fallback=None,
+                 model_name: str = EMBEDDING_MODEL):
+        self.name = model_name
+        self._fallback_factory = fallback or (lambda: SentenceTransformerEmbedder(model_name))
+        self._fallback = None
+        self._store: dict[str, np.ndarray] = {}
+        if Path(path).exists():
+            stored = np.load(path, allow_pickle=False)
+            if str(stored["model"]) == model_name:
+                self._store = dict(zip(stored["texts"].tolist(), stored["vectors"]))
+
+    @property
+    def loaded_model(self) -> bool:
+        return self._fallback is not None
+
+    def encode(self, texts: list[str]) -> np.ndarray:
+        missing = [t for t in dict.fromkeys(texts) if t not in self._store]
+        if missing:
+            if self._fallback is None:
+                self._fallback = self._fallback_factory()
+            self._store.update(zip(missing, np.asarray(self._fallback.encode(missing))))
+        return np.stack([self._store[t] for t in texts])
+
+
+def save_vectors(path: Path, texts: list[str], vectors: np.ndarray, model_name: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(path, texts=np.array(texts), model=np.array(model_name),
+                        vectors=np.asarray(vectors, dtype=np.float32))
+
+
 def _normalise(vectors: np.ndarray) -> np.ndarray:
     norms = np.linalg.norm(vectors, axis=1, keepdims=True)
     return vectors / np.where(norms == 0, 1, norms)

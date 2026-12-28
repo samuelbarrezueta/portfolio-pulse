@@ -45,5 +45,5 @@ if question:
             ui.cited_records(text, key="lesson-answer")
 
     st.subheader("Lessons the search found")
-    for hit in ui.lesson_index().search(question, k=5):
+    for hit in ui.search_lessons(question, k=5):
         ui.lesson_expander(hit.lesson, hit.score)

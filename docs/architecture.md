@@ -116,6 +116,11 @@ in the fact sheet; one retry with the problems listed, then the brief is rejecte
   sidebar; at most 20 live calls per session.
 - Evaluation: the S3 evaluation (`eval/`) measures retrieval hit rate, citation validity
   and no-answer handling; the S4 checker validates every brief before it is shown.
+- Fast start: `StoredEmbedder` (in `lessons_rag.py`) serves vectors stored in
+  `data/embeddings/vectors.npz` by `scripts/build_embeddings.py` and loads the model only for
+  new text, so browsing never imports PyTorch.
+- Guided tour, "how these numbers are calculated" tables, a probability × impact heat map and
+  shareable addresses (`?programme=`, `?risk=`) for first-time visitors.
 - Demo: `scripts/make_demo_gif.py` drives the app with Playwright and writes `docs/img/demo.gif`.
 
 ## Proposed stack

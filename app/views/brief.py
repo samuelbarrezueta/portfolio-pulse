@@ -15,6 +15,7 @@ st.caption("Code builds the fact sheet and picks the decisions; Claude writes th
            "checks every sentence, ID, number and date before it is shown.")
 
 options = ["portfolio", *names]
+ui.tour_callout(3)
 target = ui.synced_picker(st.selectbox, "Brief for", options, "brief_target", "portfolio",
                           format_func=lambda t: "Whole portfolio" if t == "portfolio"
                           else f"{names[t]} ({t})")
