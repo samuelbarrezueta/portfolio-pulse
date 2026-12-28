@@ -9,6 +9,8 @@ import hmac
 import json
 import os
 import re
+import threading
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -23,10 +25,12 @@ from portfolio_pulse.health import portfolio_health
 from portfolio_pulse.lessons_rag import LessonIndex, StoredEmbedder, load_lessons
 
 ROOT = Path(__file__).resolve().parents[1]
-MAX_LIVE_CALLS = 20
+MAX_LIVE_CALLS = 20      # per visitor session
+DAILY_LIVE_CALLS = 60    # for the whole server, about $2.40 a day at most
 
 PAGES = {"overview": "views/overview.py", "programme": "views/programme.py",
-         "risks": "views/risks.py", "lessons": "views/lessons.py", "brief": "views/brief.py"}
+         "risks": "views/risks.py", "meeting": "views/meeting.py",
+         "lessons": "views/lessons.py", "brief": "views/brief.py"}
 
 # Status always shows an icon and a word, never colour alone.
 STATUS_ICON = {"Green": "🟢", "Amber": "🟠", "Red": "🔴"}
@@ -339,12 +343,43 @@ def _secret(name: str) -> str | None:
     return value or os.environ.get(name)
 
 
+class CallBudget:
+    """Live Claude calls allowed per day for the whole server, shared by every visitor, so
+    reloading the page or opening many sessions cannot run up the bill."""
+
+    def __init__(self, per_day: int, today=date.today):
+        self.per_day, self._today = per_day, today
+        self._lock = threading.Lock()
+        self._day, self._used = today(), 0
+
+    def _roll(self) -> None:
+        if self._today() != self._day:
+            self._day, self._used = self._today(), 0
+
+    def left(self) -> int:
+        with self._lock:
+            self._roll()
+            return max(self.per_day - self._used, 0)
+
+    def spend(self) -> None:
+        with self._lock:
+            self._roll()
+            self._used += 1
+
+
+@st.cache_resource
+def call_budget() -> CallBudget:
+    return CallBudget(DAILY_LIVE_CALLS)
+
+
 def calls_left() -> int:
-    return MAX_LIVE_CALLS - st.session_state.get("live_calls", 0)
+    """Calls this visitor can still make: the smaller of the session and daily limits."""
+    return min(MAX_LIVE_CALLS - st.session_state.get("live_calls", 0), call_budget().left())
 
 
 def count_live_call() -> None:
     st.session_state["live_calls"] = st.session_state.get("live_calls", 0) + 1
+    call_budget().spend()
 
 
 def live_ai_ready() -> bool:

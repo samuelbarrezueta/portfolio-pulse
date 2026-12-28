@@ -113,9 +113,12 @@ in the fact sheet; one retry with the problems listed, then the brief is rejecte
 - Cost control: public visitors see code output plus the pre-generated Claude answers
   (`eval/results.json`) and briefs (`docs/examples/`). Live Claude calls need both
   `ANTHROPIC_API_KEY` and `APP_PASSWORD` as Streamlit secrets and the password typed in the
-  sidebar; at most 20 live calls per session.
+  sidebar; at most 20 live calls per session and 60 per day for the whole server.
 - Evaluation: the S3 evaluation (`eval/`) measures retrieval hit rate, citation validity
   and no-answer handling; the S4 checker validates every brief before it is shown.
+- Steering meeting page: the attention list becomes the agenda; people record decision,
+  owner, due date and note. `export.py` turns the minutes and the brief into Word files.
+  Decisions live in the browser session; the downloaded minutes are the record.
 - Fast start: `StoredEmbedder` (in `lessons_rag.py`) serves vectors stored in
   `data/embeddings/vectors.npz` by `scripts/build_embeddings.py` and loads the model only for
   new text, so browsing never imports PyTorch.
@@ -159,6 +162,7 @@ portfolio-pulse/
 │   ├── lessons_rag.py        # S3
 │   ├── brief.py              # S4
 │   ├── attention.py          # S5 attention list for the app
+│   ├── export.py             # S5 Word export: brief and meeting minutes
 │   └── citations.py          # citation validator used by S3 and S4
 ├── eval/                     # S3 test questions, runner and results
 ├── app/                      # S5 web app: streamlit_app.py, ui.py, views/ (one file per page)

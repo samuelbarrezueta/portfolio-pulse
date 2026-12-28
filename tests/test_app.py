@@ -8,7 +8,7 @@ import pytest
 
 AppTest = pytest.importorskip("streamlit.testing.v1").AppTest
 APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
-PAGES = ["views/overview.py", "views/programme.py", "views/risks.py",
+PAGES = ["views/overview.py", "views/programme.py", "views/risks.py", "views/meeting.py",
          "views/lessons.py", "views/brief.py"]
 
 
@@ -102,3 +102,34 @@ def test_stored_vectors_cover_every_text_the_app_embeds():
     texts = [lesson_document(l) for l in load_lessons()]
     texts += [risk_query(r.title, r.mitigation) for r in load_all()["risks"].itertuples()]
     assert all(t in stored._store for t in texts)
+
+
+def test_daily_call_budget_is_shared_and_resets_each_day():
+    import sys
+    sys.path.insert(0, str(Path(APP).parent))
+    from datetime import date
+
+    from ui import CallBudget
+
+    day = [date(2026, 12, 1)]
+    budget = CallBudget(2, today=lambda: day[0])
+    budget.spend()
+    budget.spend()
+    budget.spend()
+    assert budget.left() == 0
+    day[0] = date(2026, 12, 2)
+    assert budget.left() == 2
+
+
+def test_meeting_decision_survives_changing_page_and_reaches_the_minutes():
+    at = run_app(page="views/meeting.py")
+    key = "m-confirm_status:PRG-EMB"
+    at.button_group(key=f"{key}-outcome").set_value("Agreed").run()
+    at.text_input(key=f"{key}-note").input("Report Red next week").run()
+    assert not at.exception
+    at.switch_page("views/overview.py").run()
+    assert any("1 of 20 decided" in c.value for c in at.caption)
+    at.switch_page("views/meeting.py").run()
+    assert at.button_group(key=f"{key}-outcome").value == "Agreed"
+    minutes = next(m.value for m in at.markdown if m.value.startswith("# Steering committee"))
+    assert "1 of 20 items decided" in minutes and "Report Red next week" in minutes

@@ -27,6 +27,7 @@ pages = st.navigation({
         st.Page(ui.PAGES["overview"], title="Overview", icon=":material/dashboard:", default=True),
         st.Page(ui.PAGES["programme"], title="Programmes", icon=":material/folder_open:"),
         st.Page(ui.PAGES["risks"], title="Risk register", icon=":material/warning:"),
+        st.Page(ui.PAGES["meeting"], title="Steering meeting", icon=":material/groups:"),
     ],
     "AI assistant": [
         st.Page(ui.PAGES["lessons"], title="Ask the lessons", icon=":material/forum:"),
@@ -45,6 +46,8 @@ with st.sidebar:
                       help="Without it you see pre-generated AI examples. Ask the author.")
         if ui.live_ai_ready():
             st.success(f"Live Claude on · {ui.calls_left()} calls left")
+        elif st.session_state.get("password") and ui.call_budget().left() == 0:
+            st.warning("Today's live AI budget is used up. Showing examples.")
         elif st.session_state.get("password"):
             st.warning("Wrong password, or no calls left.")
         else:

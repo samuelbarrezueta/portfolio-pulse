@@ -160,8 +160,9 @@ portfolio down to a single risk:
 | Overview | A 60-second guided tour for first-time visitors, headline numbers with how each is calculated, programmes worst first (click one to open it) and what needs attention this week: statuses to confirm, severe risks near a gate, change requests waiting, overdue reviews |
 | Programmes | Status and 12 weeks of reports, a quality gate timeline (plan vs actual and forecast), its attention items, risks, change requests and weekly reports |
 | Risk register | A clickable 5 × 5 probability × impact heat map, filters and every risk; click one for its detail, the alerts on it and similar past lessons |
+| Steering meeting | The attention list as the meeting agenda: record each decision, owner, due date and note, then download the minutes as Word |
 | Ask the lessons | Cited answers from past lessons |
-| Steering brief | The checked brief, with every cited record one click away |
+| Steering brief | The checked brief, with every cited record one click away, downloadable as Word |
 
 The attention list is chosen by code ([attention.py](src/portfolio_pulse/attention.py)), with
 the same rules as the decisions in the S4 brief. Programme and risk pages have their own
@@ -176,7 +177,8 @@ fall out of date with the data.
 **Public by default, live AI by password.** Without a password the app shows everything
 that code computes (metrics, alerts, lesson search results) plus the pre-generated Claude
 answers and briefs from this repository, so a visitor costs nothing. Entering the password
-turns on live Claude calls, capped at 20 per session. The password and the API key are
+turns on live Claude calls, capped at 20 per session and 60 per day for the whole server
+(about $2.40), so reloading the page cannot run up the bill. The password and the API key are
 Streamlit secrets, never in the repository; see
 [.streamlit/secrets.toml.example](.streamlit/secrets.toml.example).
 

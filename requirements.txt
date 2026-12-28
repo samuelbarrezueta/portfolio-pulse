@@ -13,5 +13,6 @@ torch==2.16.0
 # S5 web app
 streamlit==1.69.0
 plotly==7.3.0
+python-docx==1.2.0
 # The project itself, so `import portfolio_pulse` works from scripts and the app
 -e .

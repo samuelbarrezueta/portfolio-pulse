@@ -83,5 +83,14 @@ event = st.dataframe(
 if event.selection.rows:
     ui.go(view.iloc[event.selection.rows[0]]["programme_id"])
 
-st.subheader("Needs your attention")
+from portfolio_pulse.export import Decision, item_key  # noqa: E402
+
+decided = sum(st.session_state.get("decisions", {}).get(item_key(i), Decision()).decided
+              for i in items)
+head, go_meeting = st.columns([3, 1], vertical_alignment="bottom")
+head.subheader("Needs your attention")
+head.caption(f"{decided} of {len(items)} decided in this session." if decided else
+             "Chosen by code, most urgent first.")
+if go_meeting.button("Run the steering meeting", icon=":material/groups:", width="stretch"):
+    st.switch_page(ui.PAGES["meeting"])
 ui.attention_list(items, key="overview")

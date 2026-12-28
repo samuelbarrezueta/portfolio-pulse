@@ -84,6 +84,19 @@ def tour(page: Page) -> list[tuple[bytes, float]]:
     settle(page)
     page.mouse.move(1425, 500)
     snap(4.0)
+
+    # The steering meeting: record a decision; the minutes download as Word
+    page.get_by_role("link", name="Steering meeting").click()
+    page.get_by_text("of 20 decided").first.wait_for(timeout=120_000)
+    settle(page)
+    page.locator("[data-testid=stButtonGroup]").nth(1).get_by_text("Agreed", exact=True).click()
+    settle(page)
+    note = page.get_by_label("Note").first
+    note.fill("Report Red until both high risks are mitigated")
+    note.press("Enter")
+    settle(page)
+    page.mouse.move(1425, 500)
+    snap(4.0)
     return frames
 
 

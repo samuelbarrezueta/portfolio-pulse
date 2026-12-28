@@ -2,6 +2,7 @@
 import streamlit as st
 
 import ui
+from portfolio_pulse.export import markdown_to_docx
 from portfolio_pulse.brief import (
     portfolio_brief,
     portfolio_context,
@@ -39,7 +40,14 @@ else:
 if text:
     left, right = st.columns([5, 2])
     with left, st.container(border=True):
-        st.markdown(note)
+        n, dl = st.columns([3, 1], vertical_alignment="center")
+        n.markdown(note)
+        name = "portfolio" if target == "portfolio" else names[target].lower()
+        dl.download_button("Word", markdown_to_docx(text), icon=":material/download:",
+                           file_name=f"steering-brief-{name}-{ui.REFERENCE_DATE:%Y-%m-%d}.docx",
+                           mime="application/vnd.openxmlformats-officedocument."
+                                "wordprocessingml.document", width="stretch",
+                           help="Download this brief as a Word document for the committee.")
         st.markdown(ui.badge_ids(ui.demote_headings(text)))
     with right:
         ui.cited_records(text, key=f"brief-{target}")
