@@ -42,7 +42,7 @@ python scripts/make_demo_gif.py         # re-record the README GIF (needs requir
 - S2 risk early warning: done (`early_warning.py`, `scripts/list_alerts.py`, tests).
 - S3 lessons search: done (`lessons_rag.py`, `citations.py`, `eval/`; Claude Opus 5.6).
 - S4 steering brief: done (`brief.py`, `scripts/make_brief.py`, examples in `docs/examples/`).
-- S5 web app: done (`app/streamlit_app.py`; public examples, live AI behind `APP_PASSWORD`).
+- S5 web app: done (`app/streamlit_app.py`, `app/ui.py`, `app/views/`, `attention.py`; public examples, live AI behind `APP_PASSWORD`).
 - Next: deploy to Streamlit Community Cloud, then the launch post.
 
 ## Conventions

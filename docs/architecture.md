@@ -101,8 +101,13 @@ in the fact sheet; one retry with the problems listed, then the brief is rejecte
   Numbers are copied from S1 and S2, never computed by the model.
 
 ### S5 · Web app and evaluation
-- Streamlit app (`app/streamlit_app.py`), four tabs: portfolio dashboard (S1, Plotly),
-  early warning alerts (S2), lessons search (S3) and steering brief (S4).
+- Streamlit app (`app/streamlit_app.py` with `app/ui.py` and one file per page in
+  `app/views/`), organised by level: portfolio overview -> programme -> risk register, plus
+  lessons search (S3) and steering brief (S4). Clicking a programme, risk or cited record
+  opens its detail.
+- "Needs attention" list (`attention.py`): the S4 decision rules applied to the whole
+  portfolio (status to confirm, severe risks near a gate, change requests waiting, overdue
+  reviews), most urgent first, each item naming its records.
 - The app adds no logic of its own: every number, alert, search result, prompt and check
   comes from the stage modules, so the app and the scripts always agree.
 - Cost control: public visitors see code output plus the pre-generated Claude answers
@@ -148,9 +153,10 @@ portfolio-pulse/
 │   ├── early_warning.py      # S2
 │   ├── lessons_rag.py        # S3
 │   ├── brief.py              # S4
+│   ├── attention.py          # S5 attention list for the app
 │   └── citations.py          # citation validator used by S3 and S4
 ├── eval/                     # S3 test questions, runner and results
-├── app/streamlit_app.py      # S5 web app
+├── app/                      # S5 web app: streamlit_app.py, ui.py, views/ (one file per page)
 ├── .streamlit/               # app config and a secrets template (real secrets gitignored)
 └── tests/
 ```

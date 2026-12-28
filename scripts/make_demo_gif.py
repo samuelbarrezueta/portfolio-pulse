@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import io
 import os
+import re
 import subprocess
 import sys
 import time
@@ -19,7 +20,7 @@ from playwright.sync_api import Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs" / "img" / "demo.gif"
-VIEWPORT = {"width": 1280, "height": 800}
+VIEWPORT = {"width": 1440, "height": 900}
 GIF_WIDTH = 960
 
 
@@ -43,9 +44,15 @@ def settle(page: Page, seconds: float = 2.5) -> None:
 
 
 def scroll(page: Page, pixels: int) -> None:
-    page.mouse.move(800, 500)
+    page.mouse.move(1425, 500)  # page edge: no tooltips under the pointer
     page.mouse.wheel(0, pixels)
     page.wait_for_timeout(800)
+
+
+def click_row(page: Page, table: int, row: int) -> None:
+    """Click a row's selection cell in a Streamlit dataframe (drawn on a canvas)."""
+    box = page.locator("[data-testid=stDataFrame]").nth(table).bounding_box()
+    page.mouse.click(box["x"] + 18, box["y"] + 35 * (row + 1) + 17)
 
 
 def tour(page: Page) -> list[tuple[bytes, float]]:
@@ -55,37 +62,38 @@ def tour(page: Page) -> list[tuple[bytes, float]]:
     def snap(hold: float) -> None:
         frames.append((page.screenshot(), hold))
 
-    page.get_by_text("Portfolio health").first.wait_for(timeout=120_000)
+    # 1. Overview: headline numbers, programmes worst first, what needs attention
+    page.get_by_text("Portfolio overview").first.wait_for(timeout=120_000)
     settle(page, 4)
     snap(3.5)
-    box = page.locator(".js-plotly-plot .point").nth(4).bounding_box()  # tooltip on a bubble
-    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-    page.wait_for_timeout(800)
-    snap(2.5)
-
-    page.get_by_role("tab", name="Early warning").click()
-    settle(page)
-    snap(2.5)
-    page.locator("[data-testid=stButtonGroup]").get_by_text("PRG-EMB", exact=True).click()
-    settle(page)
+    scroll(page, 420)
     snap(3.0)
+    scroll(page, -420)
 
-    page.get_by_role("tab", name="Ask the lessons").click()
+    # 2. Click Ember's row: the programme page with its quality gate timeline
+    click_row(page, 0, 0)
+    settle(page, 3)
+    snap(3.5)
+
+    # 3. Open a severe risk from the programme's attention list: its full card
+    scroll(page, 600)
+    page.locator('[data-testid="stHorizontalBlock"]').filter(has_text="R-0095 scores").last \
+        .get_by_role("button").first.click()
+    settle(page, 3)
+    snap(4.0)
+
+    # 4. Lessons search with a cited answer
+    page.get_by_role("link", name="Ask the lessons").click()
     settle(page)
     snap(3.5)
-    scroll(page, 350)
-    snap(2.5)
 
-    page.get_by_role("tab", name="Steering brief").click()
+    # 5. Steering brief, checking one cited record
+    page.get_by_role("link", name="Steering brief").click()
     settle(page)
-    page.get_by_role("tab", name="Steering brief").scroll_into_view_if_needed()
-    snap(2.5)
-    page.locator("[data-testid=stSelectbox]").last.click()
-    page.get_by_role("option", name="Ember (PRG-EMB)").click()
+    page.locator("[data-testid=stSelectbox]").filter(has_text="Check a cited record").click()
+    page.get_by_role("option", name=re.compile(r"^R-0095")).click()
     settle(page)
-    snap(2.5)
-    scroll(page, 700)
-    snap(3.5)
+    snap(4.5)
     return frames
 
 

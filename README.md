@@ -152,9 +152,19 @@ brief still needs a human read before it goes to the committee.
 
 ## Web app (S5)
 
-`streamlit run app/streamlit_app.py` opens four tabs: the portfolio dashboard (interactive
-Plotly version of the chart above), the early warning alerts with a programme filter, the
-lessons search and the steering brief, with the fact sheet Claude was given.
+`streamlit run app/streamlit_app.py` opens an app organised the way a PMO works, from the
+portfolio down to a single risk:
+
+| Page | What it shows |
+|---|---|
+| Overview | Headline numbers, programmes worst first (click one to open it) and what needs attention this week: statuses to confirm, severe risks near a gate, change requests waiting, overdue reviews |
+| Programmes | Status and 12 weeks of reports, a quality gate timeline (plan vs actual and forecast), its attention items, risks, change requests and weekly reports |
+| Risk register | Every risk with filters; click one for its detail, the alerts on it and similar past lessons |
+| Ask the lessons | Cited answers from past lessons |
+| Steering brief | The checked brief, with every cited record one click away |
+
+The attention list is chosen by code ([attention.py](src/portfolio_pulse/attention.py)), with
+the same rules as the decisions in the S4 brief.
 
 **Public by default, live AI by password.** Without a password the app shows everything
 that code computes (metrics, alerts, lesson search results) plus the pre-generated Claude
